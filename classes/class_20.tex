@@ -1,0 +1,351 @@
+%==============================================================================
+% MATH 5080
+% Class:        20
+% Date:         Nov 10th
+%==============================================================================
+
+\subsubsection{Tests for uniform convergence}
+
+\begin{theorem}[Cauchy Criterion]
+    \label{thm:cauchy-criterion-for-uniform-convergence}
+    The sequence of functions $\{ f_n \} $ converges 
+    uniformly on $D$ if and only if $\forall \ep > 0, \exists N > 0$ s.t. 
+    $\forall n, m  > N, \forall x \in D$
+    \[
+        |f_n(x) - f_m(x)| < \ep
+    \]
+\end{theorem}
+
+\begin{definition}[Uniform / supremum norm]
+    Given a set $D$ and a real function $f$ on $D$, the 
+    \textbf{uniform norm} or \textbf{supremum norm} of $f$
+    on $D$ is defined as 
+    \[
+        \lVert f \rVert_{U (D)} \coloneq \sup_{x \in D} |f(x)|
+    \]
+\end{definition}
+
+\begin{remark}
+    By definition, we have the following properties of the uniform norm
+    \begin{enumerate}
+        \item $ \lVert f \rVert_{U(D)} \geq 0$ 
+        $ \lVert f \rVert_{U(D)} = 0 \iff f \equiv 0$ on $D$
+        \item $\forall c \in \mathbb{R}, \lVert cf \rVert_{U(D)}$
+        $= |c| \cdot \left| f \right|_{U(D)}$
+        \item $ \lVert f+ g \rVert_{U(D)} \leq \lVert f \rVert_{U(D)} + \lVert g \rVert_(U(D))$.
+    \end{enumerate} 
+\end{remark}
+
+\begin{theorem}
+    [Sup norm characterization of uniform convergence]
+    \label{thm:sup-norm-characterization-of-uniform-convergence}
+    $f_n(x) \rightrightarrows  f(x)$ on $D$ if and only if 
+    $
+        \lVert f_n - f \rVert_{U(D)} \to 0
+    $
+    as $n \to \infty$.
+    
+    \medskip
+
+    Equivalently,
+    \[
+        f_n(x) \rightrightarrows  f(x) \text{ on D}
+        \iff 
+        \lim_{n \to \infty} \sup_{x \in D}
+        \left| f_n(x) - f(x) \right|  = 0
+    \]
+\end{theorem}
+
+\begin{proof}
+    $\implies$ $f_n \rightrightarrows f \implies \forall \ep > 0$,
+    $\exists N$ s.t. $\forall n > N, \forall x \in D$
+    \[
+        \left| f_n(x) - f(x) \right|  < \frac{\ep}{2}
+    \]
+    Hence $\forall n > N$, since $\ep/2$ is an upper bound
+    and the supremum is defined as the least upper bound,
+    \[
+        \sup_{x \in D} \left| f_n(x) \right| 
+        \leq \frac{\ep}{2}
+        < \ep
+    \]
+    Hence by definition, $\lim_{n \to \infty} \lVert f_n - f \rVert_{U(D)} =0$
+    \medskip
+
+    $\impliedby$: 
+    \begin{align*}
+        &\lim_{n \to \infty} \sup_{x \in D}
+        \lVert f_n(x) - f(x) \rVert_{U(D)} = 0 \\
+        \implies & \forall \ep, \exists N > 0, \forall n > N, 
+        \sup_{x \in D} |f_n(x) - f(x) | \ep \\
+        \implies & \forall n > N, \forall x \in D, 
+        |f_n(x) - f(x)| \leq 
+        \sup_{x \in D} |f_n(x) - f(x) | \ep \\
+        \implies & f_n \rightrightarrows f
+    \end{align*}
+\end{proof}
+
+\begin{example}
+    $f_n(x) = \frac{x}{1 + n^2 x^2}$. 
+    
+    \medskip
+
+    For fixed $x$ the pointwise limit is $\lim_{n \to \infty}f_n(x) = 0, f_n \to f = 0$.
+    \medskip
+
+    To check for uniform convergence via Cauchy Criterion, find 
+    \begin{align*}
+        \sup_{ x\in \mathbb{R}} |f_n(x)| 
+        \overset{f_n \text{ odd}}{=}
+        \sup_{x \geq 0} f_n(x)
+    \end{align*}
+    supremum at $x = \frac{1}{n}, f_n( \frac{1}{n}) = \frac{1}{2n} \to 0$.
+    Hence $f_n \rightrightarrows 0$.
+\end{example}
+
+\begin{theorem}[Cauchy Criterion restated using sup norms]
+    \label{thm:cauchy-criterion-for-uniform-convergence-2}
+    The sequence of functions $ \{ f_n \} $ converges uniformly on $D$
+    if and only if $ \{ f_n \} $ forms a Cauchy sequence
+    w.r.t. the sup norm $ \lVert \cdot \rVert_{U(D)}$, i.e.
+    $\forall \ep > 0, \exists N > 0$ s.t. 
+    $\forall n, m > N, \lVert f_n - f_m \rVert < \ep$.
+\end{theorem}
+
+\begin{proof}
+    $\implies$:
+    \begin{align*}
+        f_n \rightrightarrows  f & \implies 
+        \forall \ep > 0, \exists N > 0, 
+        &&
+        \forall n > N, \forall x \in D, 
+        |f_n(x)- f(x) | < \frac{\ep}{3}  \\
+    & &&\forall m > N, \forall x \in D, 
+        |f_m(x)- f(x) | < \frac{\ep}{3},  \\
+        & \implies |f_n (x) - f_m(x) | < \frac{2\ep}{3} \forall x \in D
+    \end{align*}
+    Hence 
+    \[
+        \lVert f_n - f_m \rVert_{U(D)}
+        \coloneq 
+        \sup_{x \in D} |f_n(x) - f_m(x)| \leq \frac{2\ep}{3} < \ep
+    \]
+    \medskip
+
+    $\impliedby$: From assumption, $\forall \ep > 0, \exists N > 0, \forall n, m > N$,
+    $\forall x \in D$, 
+    \[
+        \left| f_n(x) - f_m(x) \right|  \leq \lVert f_n - f_m \rVert_{U(D)} 
+        < \ep
+    \]
+    For each fixed $x \in D$, this says $ \{ f_n(x) \} $ is Cauchy,
+    and therefore converges to some limit say $f(x)$.
+    \medskip
+
+    Now fix $n$, and let $m \to \infty$. Since $f_m(x) \to f(x)$, we have
+    \[
+        \left| f_n(x) - f_m(x) \right|  < \ep
+    \]
+    This holds for all $n > N$ and for all $x \in D$, hence $f_n \rightrightarrows f$.
+    
+\end{proof}
+
+\begin{corollary}[Equivalent result for series]
+    The series $\sum\limits_{}^{} f_n(x)$ converges uniformly on $D$ if 
+    and only if $\forall \ep > 0, \exists N > 0$ s.t. $\forall m \geq n > N$,
+    $\forall x \in D$, 
+    \[
+        \left| \sum\limits_{k= n}^{m} f_k(x) \right| < \ep
+    \]
+\end{corollary}
+
+\begin{corollary}
+    \label{cor:uniform-convergence-2}
+    Let $f_n(x)$ be continuous on $[a,b]$, $\forall n$. 
+    Suppose that $ \{ f_n(x) \} $ converges uniformly on $(a,b)$
+    then it converges uniformly on $[a,b]$.
+\end{corollary}
+
+\begin{proof}
+    Since $f_n \rightrightarrows f$ on $(a, b)$, by
+    \ref{thm:cauchy-criterion-for-uniform-convergence-2},
+    $\forall \ep, \exists N, \forall n, m > N, \forall x \in (a, b)$
+    \[
+    \left| f_n(x) - f_m(x) \right|  < \frac{\ep}{4}
+    \]
+    WTS $\forall n, m > N, |f_n(a) - f_m(a) | < \ep, |f_n(b) - f_m(b)| < \ep$,
+    which by \ref{thm:cauchy-criterion-for-uniform-convergence-2}
+    implies uniform convergence on $[a, b]$. 
+    \medskip
+
+    We show $ \left| f_n(a) - f_m(a) \right| < \ep$. 
+    Since $f_n, f_m$ continous at $a$, $\exists \delta > 0$ 
+    s.t. $|x-a| < \delta \implies$ 
+    $|f_n(a) - f_n(x) | < \frac{\ep}{4}$, 
+    $|f_m(a) - f_m(x) | < \frac{\ep}{4}$.
+    Fix any $x_0 \in (a, a + \delta)$, by triangle inequality, we have
+    \begin{align*}
+        \left| f_n(a) - f_m(a) \right| 
+        & \leq 
+        \left| f_n(a) - f_n(x_0) \right| 
+        + 
+        \left| f_n(x_0) - f_m(x_0) \right| 
+        +
+        \left| f_m(x_0) - f_m(a) \right|  \\
+        & < \frac{3 \ep}{4} < \ep
+    \end{align*}
+\end{proof}
+
+\begin{remark}
+    Without knowing pointwise convergence at $a, b$,
+    continuity on $[a,b]$ and
+    uniform convergence on $(a,b)$ imply
+    \begin{itemize}
+        \item convergence at $a, b$
+        \item uniform convergence on $[a,b]$
+    \end{itemize} 
+\end{remark}
+
+
+\begin{definition}[Uniform absolute convergence]
+    We say $ \sum\limits_{}^{} f_n(x)$ \textbf{converges uniformly absolutely}
+    on $D$ if $ \sum\limits_{ }^{} |f_n(x)|$ converges uniformly on $D$.
+\end{definition}
+
+
+\begin{theorem}[Weierstrass M-test]
+    Let $\{ f_n(x) \} $ be defined on $D$. Suppose there is a 
+    sequence of positive numbers $ \{ M_n \} $ s.t. 
+    $|f_n(x)| \leq M_n, \forall x, \forall n$, and that $\sum\limits_{}^{} M_n$
+    converges. Then $ \sum\limits_{}^{} f_n(x)$ conveges uniformly absolutely.
+\end{theorem}
+
+\begin{remark}
+    Uniform and absolute convergence implies uniformly convergence and 
+    absolute convergence. The converse is not true.
+    I.e. there are series $ \sum\limits_{}^{} f_n$ s.t.
+    \begin{itemize}
+        \item $\sum\limits_{}^{} |f_n(x)|$ converges pointwisely
+        \item $\sum\limits_{}^{} f_n(x)$ converges uniformly
+    \end{itemize} 
+    However, $ \sum\limits_{}^{} |f_n(x)| $ doesn't converge uniformly.
+    \medskip
+
+    For example, $\sum\limits_{}^{} (-1)^n (1-x)x^n$ on $[0,1]$.
+    \begin{itemize}
+        \item Show absolute convergence: $\sum\limits_{}^{} |(-1)^n (1-x) x^n| = \sum\limits_{}^{} (1-x) x^n $
+        $= (1-x) \sum\limits_{}^{} x^n$. 
+        At $x = 1$ this is 0, at $x \in [0, 1)$ this is a convergent geometric series.
+        \item \remind{Show uniform convergence}
+        \item \remind{Show NOT uniformly absolutely convergent}
+    \end{itemize} 
+\end{remark}
+
+\begin{proof}
+    Since $\sum\limits_{}^{} M_n$ converges, 
+    $\forall \ep > 0, \exists N > 0$ s.t. $\forall m \geq n > N$,
+    $\sum\limits_{k=n}^{m} M_k < \ep$
+    Hence
+    \begin{align*}
+        \sum\limits_{k=n}^{m}  |f_k(x)| \leq \sum\limits_{k=n}^{m} M_k < \ep, \forall x \in D
+    \end{align*}
+    By \ref{thm:cauchy-criterion-for-uniform-convergence-2},
+    this means $\sum\limits_{}^{} f_n(x)$ converges uniformly absolutely.
+\end{proof}
+
+\begin{example}
+    $\sum\limits_{}^{} x^2 e^{-nx}$ converges uniformly on $[0, \infty)$.
+    \remind{Add in proof}
+\end{example}
+
+\subsection{Implications of Uniform Convergence}
+\subsubsection{Uniform convergence and continuity}
+
+\begin{theorem}
+    \label{thm:unif-cvgt-1}
+    Suppose $f_n \rightrightarrows f$ on $D$ and $x_0$
+    is an accumulation point of $D$. For each $n \in \mathbb{N}$,
+    suppose $\lim_{x \to x_0}f_n(x) = a_n \in \mathbb{R}$.
+    Then $ \{ a_n \} $ converges and $\lim_{x \to x_0}f(x) = \lim_{n \to \infty}a_n$.
+    \medskip
+
+    I.e.
+    \[
+        \lim_{x \to x_0} \lim_{n \to \infty} f_n(x) = 
+        \lim_{n \to \infty} \lim_{x \to x_0} f_n(x)
+    \]
+\end{theorem}
+
+\begin{corollary}
+    If $\{ f_n \} $ is a sequence of continuous functions on $D$
+    and that $f_n \rightrightarrows  f$ on $D$, then 
+    $f$ is continuous on $D$.
+\end{corollary}
+
+\begin{proof}
+    At $x_0 \in D$, if $x_0$ isolated , then $f$ continuous at $x_0$.
+    \medskip
+
+    If $x_0 \in D^{\prime}$, then by theorem, 
+    \begin{align*}
+        & \lim_{x \to x_0} 
+        \lim_{n \to \infty}
+        f_n(x) 
+        =
+        \lim_{n \to \infty}
+        \lim_{x \to x_0} 
+        f_n(x)  \\
+        \implies & \lim_{x \to x_0} f(x) = \lim_{n \to \infty} f_n(x_0) \\
+        \implies & \lim_{x \to x_0} f(x) = f(x_0) 
+    \end{align*}
+    
+\end{proof}
+
+\begin{proof}[Proof of \ref{thm:unif-cvgt-1}]
+\textbf{Part 1}: WTS $\{ a_n \} $ converges. Suffices to show $\{ a_n \} $
+Cauchy. Fix $\ep > 0$. $\{ f_n \} $ conveges uniformly implies $\exists N > 0$
+s.t. $\forall m, n > N, \forall x \in D$, 
+\[
+    |f_m(x)- f_n(x) | < \frac{\ep}{2}
+\]
+Let $x \to x_0$, then this becomes $|a_m - a_n| < \ep$. Hence $ \{ a_n \} $ Cauchy. 
+\remind{Add in step to make this rigorous, using continuity of absolute value function}. 
+\medskip
+
+\textbf{Part 2}: next we show limits can be interchanged. 
+We have shown above that $\exists L \in \mathbb{R}, \lim_{n \to \infty} a_n = L$.
+Now we want to show $\lim_{x \to x_0}f(x) = L$.
+\medskip
+
+Since $a_n \to L$, and $f_n \rightrightarrows f$,
+fix $\ep > 0, \exists N > 0$ s.t. $\forall n > N$, 
+$|a_n - L | < \frac{\ep}{3}, |f_n(x) - f(x) | < \frac{\ep}{3}, \forall x$.
+then 
+\begin{align*}
+    |f(x) - L | \leq |f(x) - f_n(x) | 
+    + |f_n(x) - a_n| + |a_n - L|
+\end{align*}
+It suffices to show $|f_n(x) - a_n|$ can be made small. 
+\medskip
+
+Since $\lim_{x \to x_0} f_n(x) = a_n, \exists \delta > 0$ s.t. $\forall x \in N(x_0, \delta)$
+$|f_n(x) - a_n| < \frac{\ep}{3}$.
+\remind{revisit this proof}
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

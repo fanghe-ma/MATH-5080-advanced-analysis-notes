@@ -1,0 +1,376 @@
+%==============================================================================
+% MATH 5080
+% Class:        18
+% Date:         Nov 3rd
+%==============================================================================
+
+\begin{theorem}
+    [Theorem 6]
+    \label{thm:integrability-6}
+    Let $a < c < b$, then 
+    \[
+        f \in R[a,b] 
+        \iff
+        f \in R[a,c] \text{ and }
+        f \in R[c,b]
+    \]
+    Moreover, when $f \in R[a, b]$, there holds
+    \[
+        \int_{a}^{b}  f(x) dx = 
+        \int_{a}^{c}  f(x) dx +
+        \int_{c}^{b}  f(x) dx
+    \]
+\end{theorem}
+
+\begin{remark}
+    With the following convention
+    \[
+        \int_{a}^{a} f(x) dx = 0 
+    \]
+    \[
+        \int_{a}^{b} f(x) dx = - \int_{b}^{a} f(x) dx  
+    \]
+    we have $\forall a, b, c$, 
+    and $f$ integrable over all the relevant intervals,
+    \[
+        \int_{a}^{b}  f(x) dx = 
+        \int_{a}^{c}  f(x) dx +
+        \int_{c}^{b}  f(x) dx
+    \]
+\end{remark}
+
+\begin{proof}
+    [Proof of \ref{thm:integrability-6}]
+    \begin{enumerate}
+        \item We first show $f \in R[a,b] \implies f \in R[a_1, b_1]$
+        $, [a_1, b_1] \subset [a,b]$.
+        \medskip
+
+        By assumption, fix $\ep > 0, \exists P $ s.t. $U(P,f) - L(P, f) < \ep$.
+        Construct $P_1$ to be the set of points in $P$ that are also in $[a_1, b_1]$,
+        union with $ \{ a_1, b_1 \} $.
+        \medskip
+
+        Considering the Riemann sum, it is obvious that 
+        \[
+            U(P_1, f) - L(P_1, f) \leq U(P, f) - L(P, f) < \ep
+        \]
+        \item We then show $f \in R[a,c], f \in R[c,b] \implies f \in R[a,b]$
+        \medskip
+
+        By integrability over $[a,c]$ and $[c,b]$, 
+        $\exists P_1, P_2$ partitions of $[a,c]$ and $[c,b]$ respectively
+        s.t. 
+        \[
+            U(P_1, f) - L(P_1, f) < \frac{\ep}{2}
+        \]
+        \[
+            U(P_2, f) - L(P_2, f) < \frac{\ep}{2}
+        \]
+        Taking $P = P_1 \cup P_2$ to be a partition of $P$, then we have 
+        \[
+            U(P, f) - L(P_f) 
+            = U(P_1, f) + U(P_2, f)
+            - L(P_1, f) + L(P_2, f) 
+            < \ep
+        \]
+        \item WTS $f \in R[a,b] \implies \int_{a}^{b} f = \int_{a}^{c} f + \int_{c}^{b} f$.
+        \medskip
+        Fix $\ep > 0$.
+        By part (1), we have $f \in R[a, c], f \in R[c,b]$.
+        By characterization of Riemann integrability, we have the existence 
+        of $P_1, P_2$ s.t. 
+        \begin{align*}
+            U(P_1, f) - L(P_1, f) < \frac{\ep}{2} \\
+            U(P_2, f) - L(P_2, f) < \frac{\ep}{2}
+        \end{align*}
+        Hence we have the following inequality
+        \begin{align*}
+            \int_{a}^{b} f & \leq U(P, f)  \\
+            & = U(P_1, f) + U(P_2, f) \text{ by construction} \\
+            & < L(P_1, f) + L(P_2, f) + \ep \text{ by above characterization of Riemann integrability} \\
+            & \leq \int_{a}^{c} f + \int_{c}^{b}  f + \ep   \text{ by integrability and by definition} \\
+        \end{align*}
+        Also, 
+        \begin{align*}
+            \int_{a}^{b} f & \geq L(P, f)  \\
+            & = L(P_1, f) + L(P_2, f) \text{ by construction} \\
+            & > U(P_1, f) + U(P_2, f) - \ep \text{ by above characterization of Riemann integrability} \\
+            & \geq \int_{a}^{c} f + \int_{c}^{b}  f - \ep   \text{ by integrability and by definition} \\
+        \end{align*}
+        Combining the inequalities yields 
+        \[
+        \left|
+            \int_{a}^{b} f - \left( \int_{a}^{c} f + \int_{c}^{b} f   \right)  
+        \right| < \ep
+        \]
+        
+    \end{enumerate}
+\end{proof}
+
+\subsection{Fundamental Theorem of Calculus and Computing Integrals}
+
+\begin{theorem}[FTC, Part I]
+    \label{thm:ftc-1}
+    If $f \in R[a,b]$ and there is a differentiable function
+    $F$ on $[a,b]$ s.t. $F^{\prime} = f$, 
+    (called an \textbf{antiderivative of $f$})
+    then 
+    \[
+        \int_{a}^{b}  f(x) dx = F(b) - F(a)  =
+        \left. F(x) \right|_{a}^{b} 
+    \]
+\end{theorem}
+
+\begin{remark}
+    \hfill
+    \begin{enumerate}
+        \item Choice of $F$ does not matter here. MVT implies that 
+        $F^{\prime}_1 = F^{\prime}_2 = f \implies F_1 = F_2 + c$
+        \item Without FTC, we have to compute integrals by checking 
+        Riemann sums or taking limits (of upper / lower sums).
+        With FTC, we can instead evaluate the antiderivative.
+    \end{enumerate} 
+\end{remark}
+
+\begin{proof}
+    Since $f \in R[a,b]$, fix $\ep > 0$, $\exists \delta > 0$
+    s.t. $\forall \lambda (P) < \delta$,
+    say $a = x_0 < x_1, \hdots < x_n = b$,
+    $\forall \xi_i \in [x_{i-1}, x_i], i = 1, \hdots n$,
+    we have 
+    \[
+        \left| \sum\limits_{i = 1}^{n} f(\xi_i) \triangle x_i - \int_{a}^{b} f  \right|  < \ep
+    \]
+    Also, write $F(b) - F(a)$ as $\sum\limits_{ i= 1}^{n} F(x_i) - F(x_{i - 1})$.
+    Since $F$ differentiable, by MVT, $\exists c_i \in [x_{i-1}, x_i]$ s.t. 
+    \[
+        F^{\prime}(c_i) = f(c_i) = \frac{F(x_{i}) - F({x_{i -1}})}{ \triangle x_i}
+        \implies
+        F(x_i) - F(x_{i-1}) = f(c_i) \triangle x_i
+    \]
+    Hence
+    \begin{align*}
+        \left| F(b) - F(a) - \int_{a}^{b} f  \right|  
+        &= \left| 
+            \sum\limits_{i = 1}^{n} f(c_i) \triangle x_i
+            - \int_{a}^{b} f 
+        \right| \text{ by above derivation}
+        \\
+        &< \ep \text{ by integrability of $f$}
+    \end{align*} 
+\end{proof}
+
+\begin{theorem}[FTC, Part II]
+    \label{thm:ftc-2}
+    Let $f \in R[a,b]$, and define $F(x) \coloneq \int_{a}^{x} f(t) dt,$
+    $\forall x \in [a,b]$. Then $F$ is continuous on $[a,b]$. 
+    Moreover, if $f$ is continuous at $x_0 \in [a,b]$,
+    then $F$ is differentiable at $x_0$ and $F^{\prime}(x_0) = f(x_0)$.
+\end{theorem}
+
+\begin{remark}
+    The first and second part of FTC show that integration and differentiation
+    are inverse operations. 
+    \begin{itemize}
+        \item Part 1 (\ref{thm:ftc-1}) says that the integral of the derivative is identity
+        \item Part 2 (\ref{thm:ftc-2}) says that the derivative of the integral is identity
+    \end{itemize} 
+\end{remark}
+
+\begin{remark}
+    Assuming that $f$ is continuous on $[a,b]$, then 
+    FTC 1 (\ref{thm:ftc-1}) is a corollary of FTC 2 (\ref{thm:ftc-2}).
+    i.e. FTC 2 $\implies$ FTC 1.
+\end{remark}
+
+\begin{proof}
+    \begin{enumerate}
+        \item We first show that $F$ continuous on $[a,b]$
+        \medskip
+
+        $f \in R[a,b] \implies f$ bounded $\implies \exists M > 0$ s.t. 
+        $|f| \leq M$ on $[a,b]$. 
+        \medskip
+
+        $\forall x, y \in [a,b]$, we have 
+        \begin{align*}
+            F(x) - F(y)
+            &= \int_{a}^{x}  f(t) dt - \int_{a}^{y}  f(t) dt \text{ by definition}   \\
+            &= \int_{x}^{y}  f(t) dt  \text{ by theorem}  \\
+            |F(x) - F(y)| 
+            & \leq \left| 
+                \int_{x}^{y} f(t) dt 
+            \right|  \\
+            & \leq |x-y| \cdot M
+        \end{align*}
+        Hence $\forall \ep > 0, \exists \delta = \frac{\ep}{M}$,
+        $\forall x, y \in [a, b]$, $|x - y| < \delta \implies$
+        $|F(x) - F(y) | < \frac{\ep}{M} \cdot M = \ep$.
+        Therefore $F$ is uniformly continuous.
+
+        \item We then show that assuming $f$ continuous at $x_0$, 
+        then $F$ is differentiable at $x_0$ and $F^{\prime}(x_0) = f(x_0)$.
+        \medskip
+
+        $f$ continuous at $x_0 \implies \forall \ep, \exists \delta$  s.t. 
+        $\forall t \in N^*(x_0, \delta) \cap [a,b]$, 
+        $|f(t) - f(x_0) | < \ep$.
+        \medskip
+
+        Write 
+        \begin{align*}
+            \frac{F(x) - F(x_0)}{x - x_0} - f(x_0)
+            = & \frac{1}{x-x_0} \int_{x_0}^{x}   f(t) - f(x_0) dt \\
+            \le & \frac{1}{|x-x_0|} \cdot |x - x_0| \ep \\
+            = & \ep
+        \end{align*}
+        Hence we have shown that $\forall \ep, \exists \delta$ 
+        s.t. $x \in N^*(x_0, \delta) \cap [a,b] \implies$
+        \[
+            \left| \frac{F(x) - F(x_0)}{x - x_0}  - f(x_0)\right|  < \ep
+        \]
+        By definition, this means $\lim_{x \to x_0} \frac{F(x) - F(x_0)}{x - x_0} = f(x_0)$,
+        hence $F^{\prime}(x_0) = f(x_0)$.
+    \end{enumerate} 
+\end{proof}
+
+\begin{remark}
+    \hfill
+    \begin{enumerate}
+        \item $f \in R[a,b] \not \implies F(x) = \int_{a}^{x}  f(t) dt $ differentiable.
+        FTC 2 requires continuity of $f$ at $x_0$ for differentiability of $F$ at $x_0$.
+        \medskip
+
+        Say $f(x) = 0$ for $x \in [0,  \frac{1}{2}), f(x) = 1$ for $x \in [ \frac{1}{2}, 1]$
+        \item $F$ differentiable $\not \implies F^{\prime}(x)$ integrable. $F^{\prime}(x)$
+        may not be bounded.
+        \medskip
+
+        For example, take
+        \[
+            F(x) = 
+            \begin{cases}
+                x^2 \sin \left( \frac{1}{x^2} \right)  & x \neq 0 \\
+                0 & x = 0
+            \end{cases}
+        \]
+        on $[-1, 1]$. 
+        \medskip
+
+        \remind{Show this is differentiable but the derivative is unbounded}.
+    \end{enumerate} 
+\end{remark}
+
+\begin{theorem}[Substitution / change of variables]
+    Let $f$ be continuous on $[a,b]$,
+    $\varphi(t)$ has an integrable derivative on $[\alpha, \beta]$.
+    Suppose that $\varphi(\alpha) = a, \varphi(\beta) = b$,
+    and $\varphi(t) \in [a,b], \forall t \in [\alpha , \beta]$,then
+    \[
+        \int_{a}^{b} f(x) dx = \int_{\alpha}^{\beta} f(\varphi(t))   \varphi^{\prime}(t) dt
+    \]
+\end{theorem}
+
+\begin{proof}
+    $f$ continuous implies $f \in R[a, b]$.
+    By FTC 2, $\exists F(x) \coloneq \int_{a}^{x} f(t) dt $  s.t. 
+    $F$ continuous on $[a,b]$ and $F^{\prime}(x) = f(x)$. 
+    We also have 
+    \[
+        \int_{a}^{b}  f(x) dx = F(b) - F(a) 
+    \]
+    Also, $\varphi$ is differentiable. Applying the chain rule to 
+    $F(\varphi(t))$ gives $ \left( F(\varphi(t)) \right)^{\prime} = f(\varphi(t)) \cdot \varphi^{\prime}(t)$.
+    \medskip
+
+    By assumption, we have $\varphi^{\prime} \in R[\alpha, \beta]$.
+    Differentiability of $\varphi$ implies continuity of $\varphi$.
+    Since $f$ is continuous, we have continuity of $f(\phi)$ since it
+    is a composition of continuous functions.
+    Hence $f(\varphi) \in R[\alpha, \beta]$ by 
+    \ref{thm:continuity-implies-integrability}.
+    Finally, taking the product preserves integrability (\ref{thm:properties-of-riemann-integral}), so 
+    $f(\varphi(t)) \cdot \varphi^{\prime}(t) \in R[\alpha,\beta]$.
+    \medskip
+
+    We also know $F(\varphi(t))$ is its antiderivative. Applying FTC 1 yields
+    \begin{align*}
+        \int_{\alpha}^{\beta}  f(\varphi(t)) \varphi^{\prime}(t) &= F(\varphi(\beta)) - F(\varphi(\alpha)) \\
+        &= F(b) - F(a)
+    \end{align*}
+\end{proof}
+
+\begin{example}
+    Evaluate $\int_{2}^{5} \frac{1}{t \ln t} dt $.
+    \medskip
+
+    Take 
+    \begin{itemize}
+        \item $\varphi(t) = \ln t$
+        \item $f(x) = \frac{1}{x}$
+    \end{itemize} 
+    Check
+    \begin{itemize}
+        \item $\varphi^{\prime}(t) = \frac{1}{t}$
+        \item $\varphi(2) = \ln 2$
+        \item $\varphi(5) = \ln 5$
+        \item $\varphi(t) \in [\ln2, \ln5], \forall t \in [2, 5]$ since
+        $\varphi$ monotone.
+        \item $\varphi, f$ continuous
+    \end{itemize} 
+    Hence we can apply the above theorem and write
+    \begin{align*}
+        \int_{2}^{5} \frac{1}{t \ln t}  dt 
+        &= \int_{2}^{5}   f(\varphi(t)) \varphi^{\prime}(t) dt \\
+        &= \int_{\ln2}^{\ln5}  \frac{1}{x} dx \\
+        &= \left. \ln x \right|_{\ln2}^{\ln5}  \\
+        &= \ln \ln 5- \ln \ln 2
+    \end{align*}
+\end{example}
+
+
+\begin{theorem}[Integration by parts]
+    Let $F(x), G(x)$ be differentiable on $[a,b]$, 
+    and $F^{\prime} = f \in R[a,b]$,
+    $G^{\prime} = g \in R[a,b]$, then 
+    \[
+        \int_{a}^{b}  F(x) g(x) dx = 
+        F(b) G(b) - F(a) G(a) - 
+        \int_{a}^{b} f(x) G(x) dx  
+    \]
+    
+\end{theorem}
+
+\begin{proof}
+    By product rule, 
+    \begin{align*}
+        \left(F(x) G(x)\right)^{\prime} 
+        &= f(x) G(x) + F(x) g(x)
+    \end{align*}
+    Since $F, G$ are differentiable, they are continuous and hence integrable
+    (\ref{thm:continuity-implies-integrability}). As $f, g \in R[a,b]$ by
+    assumption, the products $fG$, $Fg$ and their sum are integrable
+    (\ref{thm:properties-of-riemann-integral}), so by linearity
+    \begin{align*}
+        \int_{a}^{b} \left( F(x) G(x) \right)^{\prime} dx
+        &= 
+        \int_{a}^{b} f(x) G(x) dx 
+        + \int_{a}^{b}  F(x) g(x) dx  
+    \end{align*}
+    By FTC 1, the LHS is 
+    \[
+        \int_{a}^{b} \left( F(x) G(x) \right)^{\prime} dx
+        = F(b) G(b) - F(a) G(a)
+    \]
+    Hence
+    \[
+        \int_{a}^{b} Fg dx =
+        F(b) G(b) - F(a) G(a) - \int_{a}^{b} fGdx  
+    \]
+    
+\end{proof}
+
+
+
+

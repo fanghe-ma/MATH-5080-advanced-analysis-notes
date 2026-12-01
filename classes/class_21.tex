@@ -1,0 +1,512 @@
+%==============================================================================
+% MATH 5080
+% Class:        21
+% Date:         Nov 12th
+%==============================================================================
+
+\begin{proposition}
+    Suppose power series $\sum\limits_{}^{} C_n x^n$ converges 
+    at $x_0 \neq 0$, then it converges uniformly absolutely on 
+    any closed inerval $I \subset (-|x_0|, |x_0|)$.
+    Moreover, its sum is continuous on $(-|x_0|, |x_0|)$.
+\end{proposition}
+
+\begin{remark}
+    Contrast this with \ref{thm:power-series-1}
+    which gave us pointwise absolute convergence at
+    $x \in (-|x_0|, |x_0|)$. 
+    Now, we know that the convergence is in fact uniform
+    on a closed interval $I \subset (-|x_0|, |x_0|)$.
+\end{remark}
+
+
+\begin{proof}
+    \textbf{Part 1}: we first show uniform convergence, by
+    $M$-test. 
+    Fix any closed $I \subset (-|x_0|, |x_0|)$,
+    $\exists 0 < \delta_0 < 1$ s.t. 
+    \[
+        I \subset
+        \left[ -\delta |x_0|, \delta |x_0| \right] 
+        \subset
+        (-|x_0|, |x_0|)
+    \]
+    We show that $\sum\limits_{}^{} |C_n x^n|$
+    converges uniformly on $
+        \left[ -\delta |x_0|, \delta |x_0| \right] 
+    $.
+    \medskip
+
+    Since $\sum\limits_{}^{} C_n x^n_0$ converges,
+    $C_n x^n_0 \to 0 \implies |C_n x^n_0| \to 0 \implies$
+    $|C_n x^n_0|$ bounded. $\exists M$ s.t. 
+    $|C_n x^n_0| \leq M, \forall n$.
+    Hence $\forall x \in [-\delta |x_0|, \delta |x_0|]$,
+    \[
+        |C_n x^n| = 
+        \left| C_n x_0^n \frac{x^n}{x_0^n} \right|  
+        \leq 
+        M \delta^n
+    \]
+    Since $\sum\limits_{}^{} M \delta^n$ is a convergent
+    geometric series, by $M$-test, $\sum\limits_{}^{} |C_n x^n|$
+    converges uniformly on $
+        \left[ -\delta |x_0|, \delta |x_0| \right] 
+    $.
+    \medskip
+
+    \textbf{Part 2}: we then show continuity of sum function.
+    At any $c \in (-|x_0|, |x_0|)$, $\exists I$ s.t.
+    $c \in I \subset (-|x_0|, |x_0|)$.
+    \medskip
+
+    By corollary, $f_n \rightrightarrows f$ and $f$ continuous
+    implies $f$ continuous. 
+    \medskip
+
+    In this case, $S_n(x) = \sum\limits_{k=0}^{n} C_k x^k$.
+    Each $S_n$ is a polynomial and hence continuous. 
+    By Part 1, $S_n \rightrightarrows S$.
+    Hence $S$ continuous on $I$.
+    \medskip
+
+    $S$ continuous on $I$ and $c$ interior to $I$
+    means $S$ continuous on $c$. Since
+    choice of $c$ is arbitrary in $(-|x_0|, |x_0|)$,
+    $S$ continuous on $(-|x_0|, |x_0|)$.
+\end{proof}
+
+\begin{remark}
+    $\sum\limits_{}^{} C_n x^n$ converges at $x_0$ does not
+    necessarily imply uniform convergence on $(-|x_0|, |x_0|)$.
+    \medskip
+
+    For example, pick a series that 
+    \begin{itemize}
+        \item has $ROC = R$
+        \item converges at $R$
+        \item diverges at $-R$
+    \end{itemize} 
+    ATC series converges uniformly absolutely on $(-R, R)$
+    \begin{itemize}
+        \item By corollary \ref{cor:uniform-convergence-2} $C_n x^n$ continuous $\implies$ $\sum\limits_{}^{} C_n x^n$
+        converges uniformly on $[-R, R]$
+    \end{itemize} 
+    However, this contradicts divergence at $-R$.
+\end{remark}
+
+\begin{remark}
+    \remind{add in remark about upgraded result}
+\end{remark}
+
+
+
+\begin{theorem}[Dini Theorem]
+    \label{thm:dini-theorem}
+    Suppose $D$ is compact, and $ \{ f_n(x) \} $ is a sequence 
+    of continuous functions on $D$ that conveges to $f(x)$
+    pointwise. 
+    Moreoever, suppose that $ \{ f_n \} $ is a monotone sequence of 
+    functions, i.e. 
+    \begin{itemize}
+        \item increasing in $n$: $f_n(x) \leq f_{n + 1}(x), \forall x in D, \forall n \in \mathbb{N}$
+        \item decreasing in $n$: $f_n(x) \geq f_{n + 1}(x), \forall x in D, \forall n \in \mathbb{N}$
+    \end{itemize} 
+    Then, $f$ is continuous on $D$ if and only if $f_n \rightrightarrows f$.
+\end{theorem}
+
+\begin{remark}
+    \hfill
+    \begin{enumerate}
+        \item We are not assuming $f$ monotone in $x$ for fixed $n$.
+        \item $\impliedby$ follows from \ref{cor:uniform-convergence-1}
+        without assuming $D$ compact or monotone.
+    \end{enumerate} 
+\end{remark}
+
+\begin{corollary}
+    Suppose $ \{ f_n \} $ is continuous on compact $D$, and 
+    $\sum\limits_{}^{} f_n$ converges to continuous function $S(x)$ on $D$.
+    If $f_n(x) \geq 0, \forall x \in D, \forall n \in \mathbb{N}$,
+    then $ \sum\limits_{}^{} f_n$ converges uniformly to $S(x)$ on $D$.
+\end{corollary}
+
+\begin{proof}
+    \remind{proof of Dini theorem}
+\end{proof}
+
+
+\subsubsection{Uniform Convergence and Integrability}
+\begin{theorem}
+    \label{thm:unif-cvgt-3}
+    Suppose $f_n \in R[a,b], \forall n \in \mathbb{N}$ and
+    $f_n \rightrightarrows  f$ on $[a,b]$.
+    Then $f \in R[a,b]$ and 
+    \[
+        \int_{a}^{b}  f(x) dx 
+        = \int_{a}^{b}  \lim_{n \to \infty}f_n(x) dx 
+        = \lim_{n \to \infty}\int_{a}^{b} f_n(x) dx   
+    \]
+\end{theorem}
+
+\begin{corollary}
+    [Cor. 3: Term by term integration]
+    Suppose $f_n \in R[a,b], \forall n \in \mathbb{N}$
+    and the series $\sum\limits_{}^{} f_n$ converges uniformly to the sum $S(x)$
+    on $[a,b]$. Then, $S \in R[a,b]$
+    and
+    \[
+        \int_{a}^{b} S(x) dx =
+        \int_{a}^{b} \sum\limits_{n = 1}^{\infty} f_n(x) dx 
+        = \sum\limits_{n = 1}^{\infty} \int_{a}^{b} f_n(x) dx   
+    \]
+\end{corollary}
+
+\begin{example}
+    Find $\displaystyle \int_{0}^{1} \sum\limits_{n=1}^{\infty} \frac{x}{n(n+x)} \, dx$.
+
+    Let $f_n(x) = \frac{x}{n(n+x)}$. Each $f_n$ is continuous on $[0,1]$,
+    hence $f_n \in R[0,1]$.
+    \medskip
+
+    \textbf{Uniform convergence.} For $x \in [0,1]$ and all $n \in \mathbb{N}$,
+    \[
+        0 \leq \frac{x}{n(n+x)} \leq \frac{1}{n \cdot n} = \frac{1}{n^2}.
+    \]
+    Since $\sum \frac{1}{n^2}$ converges, by the $M$-test
+    $\sum f_n$ converges uniformly on $[0,1]$.
+    \medskip
+
+    \textbf{Term by term integration.} By Cor. 3,
+    \[
+        \int_{0}^{1} \sum\limits_{n=1}^{\infty} \frac{x}{n(n+x)} \, dx
+        = \sum\limits_{n=1}^{\infty} \int_{0}^{1} \frac{x}{n(n+x)} \, dx.
+    \]
+    By partial fractions (treating $n$ as a constant),
+    \[
+        \frac{1}{n} - \frac{1}{n+x} = \frac{(n+x) - n}{n(n+x)} = \frac{x}{n(n+x)},
+    \]
+    so
+    \[
+        \int_{0}^{1} \frac{x}{n(n+x)} \, dx
+        = \int_{0}^{1} \left( \frac{1}{n} - \frac{1}{n+x} \right) dx
+        = \Big[ \frac{x}{n} - \ln(n+x) \Big]_{0}^{1}
+        = \frac{1}{n} - \ln(n+1) + \ln n.
+    \]
+
+    \textbf{Evaluating the series.} The $N$-th partial sum is
+    \[
+        \sum\limits_{n=1}^{N} \left( \frac{1}{n} - \ln(n+1) + \ln n \right)
+        = \sum\limits_{n=1}^{N} \frac{1}{n}
+        + \sum\limits_{n=1}^{N} \big( \ln n - \ln(n+1) \big).
+    \]
+    The log terms telescope:
+    \[
+        (\ln 1 - \ln 2) + (\ln 2 - \ln 3) + \cdots + (\ln N - \ln(N+1))
+        = \ln 1 - \ln(N+1) = -\ln(N+1).
+    \]
+    Hence
+    \[
+        \int_{0}^{1} \sum\limits_{n=1}^{\infty} \frac{x}{n(n+x)} \, dx
+        = \lim_{N \to \infty} \left[ \sum\limits_{k=1}^{N} \frac{1}{k} - \ln(N+1) \right]
+        = \gamma,
+    \]
+    the Euler constant. (Note $\ln(N+1) - \ln N = \ln \frac{N+1}{N} \to 0$,
+    so this agrees with the usual definition
+    $\gamma = \lim_{N \to \infty} \left[ \sum_{k=1}^{N} \frac{1}{k} - \ln N \right]$.)
+\end{example}
+
+\begin{proof}[Proof of \ref{thm:unif-cvgt-3}]
+    \textbf{Part 1}: we first show $f \in R[a,b]$. Fix $\ep > 0$,
+    WTS $\exists P$ s.t. $U(P, f) - L(P, f) < \ep$.
+    \medskip
+
+    By $f_n \rightrightarrows f$, we know $\exists N, \forall n > N$,
+    $\forall x \in [a,b]$, 
+    \[
+        \left| f_n(x) - f(x) \right|  < \frac{\ep}{3(b-a)}
+    \]
+    We pick one such $n_0$. 
+    \medskip
+
+    Since $f_{n_0} \in R[a,b]$, $\exists P$ s.t. 
+    \[
+        U(P, f_{n_0}) 
+        -
+        L(P, f_{n_0}) 
+        < \frac{\ep}{3}
+    \]
+    Fix any interval $[x_{i-1}, x_i]$, and fix any $c, d \in [x_{i-1},x_i]$,
+    then we have 
+    \begin{align*}
+        \left| f(c) - f(d) \right| 
+        &\leq 
+        \left| f(c) - f_{n_0}(c) \right| +
+        \left| f_{n_0}(c) - f_{n_0}(d)\right|  +
+        \left| f_{n_0}(d) - f(d)\right|  \\
+        & < \frac{2 \ep}{3(b-a)} + |f_{n_0}(c) - f_{n_0}(d)|
+    \end{align*}
+    Hence
+    \begin{align*}
+        \left| \sup_c f(c) - \inf_d f(d) \right| 
+        <
+        & < \frac{2 \ep}{3(b-a)} + |\sup_c f_{n_0}(c) - \inf_d f_{n_0}(d)|
+    \end{align*}
+    and 
+    \begin{align*}
+        U(P, f) - L(P,f)
+        &= \sum\limits_{i =1}^{n} (M^f_i - m^f_i) \triangle x_i \\
+        & < \frac{2 \ep}{3 (b-a)} (b-a) + \sum\limits_{}^{} (
+            M^{f_{n_0,}}_i -
+            m^{f_{n_0,}}_i
+        )\triangle x_i \\
+        & = \frac{2}{3} \ep + U(P, f_{n_0}) - L(P, f_{n_0}) \\
+        & < \frac{2}{3} \ep + \frac{\ep}{3} \\
+        & = \ep
+    \end{align*}
+
+    \textbf{Part 2}: show $ \lim_{n \to \infty} \int_{a}^{b} f_n(x) dx = \int_{a}^{b}  f(x) dx  $.
+    To show equality of the integrals, 
+    $\forall \ep > 0$, WTS $\exists N, \forall n > N$
+    \[
+        \left| \int_{a}^{b} f_n(x) - \int_{a}^{b} f(x)   \right|  < \ep
+    \]
+    By $f_n \rightrightarrows  f$, $\exists N $ s.t. $\forall n > N, \forall x \in [a,b]$
+    \[
+        \left| f_n(x) - f(x) \right|  < \frac{\ep}{2 (b-a)}
+    \]
+    Then $\forall n > N$ 
+    \begin{align*}
+        \left| \int_{a}^{b} f_n(x)dx  - \int_{a}^{b} f(x) dx  \right| 
+        &= \left| \int_{a}^{b} f_n(x) - f(x) dx  \right|  \\
+        & \leq \int_{a}^{b} \left| f_n(x) - f(x) \right|   dx \\
+        & \leq \frac{\ep}{2(b-a)} (b-a) = \frac{\ep}{2} < \ep
+    \end{align*}
+    
+\end{proof}
+
+\begin{corollary}
+    [Cor. 4]
+    Suppose that the radius of convergence of 
+    $\sum\limits_{n = 0}^{\infty} C_n x^n$ is $R \in (0, \infty]$
+    then $\forall t_1, t_2 \in (-R, R)$,
+    \begin{align*}
+        \int_{t_1}^{t_2}   \sum\limits_{n = 0}^{\infty}  C_n x^n dx 
+        &= \sum\limits_{n = 0}^{\infty}  C_n \int_{t_1}^{t_2} x^n dx \\
+        &= \sum\limits_{n = 0}^{\infty}  \frac{C_n}{n+1}  (t_2^{n+1} - t_1^{n + 1})
+    \end{align*}
+\end{corollary}
+
+\begin{remark}
+    For theabove corollary, we are restricted to $-R < t_1 < R$ and 
+    $-R < t_2 < R$. If we want to take the bounds to $R$ or $-R$,
+    we need convergence of $\sum\limits_{}^{} C_n x^n$ at $R$ or $-R$.
+\end{remark}
+
+
+\subsubsection{Uniform converegence and differentiability}
+
+$ \{ f_n \} $ differentiable, $f_n \rightrightarrows  f$ does NOT imply
+$f_n^{\prime} \to f^{\prime}$.
+
+\begin{example}
+    Consider $f_n(x) = \frac{\sin(nx)}{\sqrt{n}}$ on $\mathbb{R}$.
+    Then 
+    \begin{itemize}
+        \item $f_n^{\prime} = \sqrt{n} \cos nx$
+        \item $f_n \to 0$ pointwise
+        \item $f_n \rightrightarrows  0$ since 
+        \item \[
+            \lim_{n \to \infty}
+            \sup_{x \in \mathbb{R}} 
+            |f_n(x) - f(x) | 
+            \leq \lim_{n \to \infty} \frac{1}{\sqrt{n}} = 0
+        \]
+    \end{itemize} 
+    However, 
+    \begin{itemize}
+        \item $f^{\prime} = 0$
+        \item $f_n^{\prime} \not \to 0$
+    \end{itemize} 
+\end{example}
+
+\begin{theorem}
+    \label{thm:unif-cvgt-4}
+    Let $f_n(x)$ be differentiable on $[a,b], \forall n \in \mathbb{N}$,
+    aned suppose 
+    \begin{enumerate}
+        \item $\exists x_0 \in [a,b]$ s.t. $\lim_{n \to \infty}f_n(x_0)$ exists
+        \item $f_n^{\prime}(x) \rightrightarrows g(x)$ on $[a,b]$
+    \end{enumerate} 
+    Then $ \{ f_n \} $ converges uniformly to some function $f(x)$ on $[a,b]$
+    and that
+    \[
+        f^{\prime}(x) = \lim_{n  \to \infty} f_n^{\prime}(x) = g(x)
+    \]
+    on $[a,b]$.
+\end{theorem}
+
+\begin{remark}
+    \remind{add in remark about assumption 1 and why it's needed}
+\end{remark}
+
+\begin{corollary}[Cor. 5]
+    Let $f_n(x)$ be differentiable on $[a,b], \forall n \in \mathbb{N}$, and suppose
+    \begin{enumerate}
+        \item $\exists x_0 \in [a,b]$ s.t. $ \sum\limits_{ }^{} f_n(x_0)$ converges
+        \item $\sum\limits_{}^{} f_n^{\prime}(x)$ converges uniformly on $[a,b]$.
+    \end{enumerate} 
+    Then $\sum\limits_{}^{} f_n(x)$ converges uniformly on $[a,b]$
+    to some sum function $S(x)$ and $S^{\prime}(x) = \sum\limits_{}^{} f_n^{\prime}(x)$ 
+    on $[a,b]$.
+\end{corollary}
+
+\begin{corollary}[Cor. 6]
+    Suppose that the radius of convergence of $\sum\limits_{n = 0}^{} \infty C_n x^n$
+    is $R \in (0, \infty]$, then $\forall x \in (-R, R)$, 
+    $f$ is differentiable at $x$ up to arbitrary order (i.e. $f^{(k)}(x)$ exists, $\forall k \in \mathbb{N}$),
+    and $\forall k \in \mathbb{N}$
+    \[
+        f^{(k)}(x) = \sum\limits_{n = k}^{\infty}  n(n-1) \hdots (n-k + 1) C_n x^{n-k}
+    \]
+\end{corollary}
+
+\begin{remark}
+    \remind{add in}
+\end{remark}
+
+
+\begin{proof}
+    [Proof of \ref{thm:unif-cvgt-4}]
+    \textbf{Part 1}: we prove that $\{ f_n \} $ converges uniformly. 
+    \textit{Since we don't yet have pointwise limit of $\{ f_n \} $,
+    we use Cauchy criterion which doesn't require knowledge about
+    the limit function.
+    }
+
+    Fix $\ep > 0$, WTS $\exists N > 0$ s.t. $\forall n, m > N, \forall x \in [a,b]$
+    \[
+        \left| f_n(x) - f_m(x) \right|  < \ep
+    \]
+    By assumption, 
+    \begin{itemize}
+        \item 
+    Since $\{ f_n(x_0) \} $ converges, $\exists N_1 > 0$
+    s.t. $\forall n, m > N_1$, 
+    \[
+        \left| f_n(x_0) - f_m(x_0) \right|  < \frac{\ep}{2}
+    \]
+        \item Also, since $f_n^{\prime} \rightrightarrows  g$ on $[a,b]$,
+        $\exists N_2 > 0$ s.t. $\forall n, m > N_2, \forall x \in [a,b]$
+        \[
+            \left| f_n^{\prime}(x) - f_m^{\prime}(x) \right|  < \frac{\ep}{2(b-a)}
+        \]
+    \end{itemize} 
+    Let $N = \max \left( N_1, N_2 \right) $. $\forall n, m > N, \forall x \in [a,b]$
+    apply mean value theorem to $f_n - f_m$ on interval between $x_0, x$
+    (either $[x_0, x]$ or $[x, x_0]$).
+    \medskip
+
+    One can find $c$ s.t. 
+    \begin{align*}
+        f_n^{\prime}(c) - f_m^{\prime}(c) 
+        = 
+        \frac{(f_n(x) - f_m(x))-(f_n(x_0) - f_m(x_0))}{x - x_0}
+    \end{align*}
+    Hence
+    \begin{align*}
+        \left| 
+            (f_n(x) - f_m(x)) 
+            -
+            (f_n(x_0) - f_m(x_0))
+        \right| 
+        &= 
+        \left| f_n^{\prime}(c) - f_m^{\prime}(c) \right|
+        \cdot
+        |x-x_0| \\
+        &< \frac{\ep}{2(b-a)}(b-a) = \frac{\ep}{2}
+    \end{align*}
+    Finally 
+    \begin{align*}
+        \left| f_n(x) - f_m(x) \right| 
+        & \leq 
+        \left| (f_n(x) - f_m(x)) 
+        - (f_n(x_0) - f_m(x_0)) 
+        \right| 
+        + \left| f_n(x_0) - f_m(x_0) \right|  \\
+        & < \frac{\ep}{2} + \frac{\ep}{2} = \ep
+    \end{align*}
+    
+    \textbf{Part 2}: WTS $\lim_{n \to \infty}f_n^{\prime}(x)$
+    $= \left( \lim_{n \to \infty} f_n(x) \right)^{\prime}$.
+    \medskip
+
+    By part 1, $f_n$ has a limit function say $f$.
+    Fix any $x_0 \in [a,b]$, WTS
+    \[
+        f^{\prime}(x_0) = \lim_{n \to \infty} f_n^{\prime}(x_0)
+    \]
+    Define  the following function on $[a,b] \setminus \{ x_0 \} $
+    \[
+    h_n(x) = \frac{f_n(x) - f_n(x_0)}{x - x_0}
+    \]
+    \[
+        h(x) = \frac{f(x) - f(x_0)}{x-x_0}
+    \]
+    WTS that 
+    \[
+        \lim_{x \to x_0}h(x) = \lim_{n \to \infty} \lim_{x \to x_0} h_n(x)
+    \]
+    It suffices to show $h_n \rightrightarrows h$.
+    \begin{itemize}
+        \item First, $\forall x \in [a,b] \setminus \{ x_0 \} $, $f_n(x) \to f(x)$,
+        and hence $h_n(x) \to h(x)$.
+        \item Second, we show uniform convergence. Fix $\ep > 0$. By $f_n^{\prime} \rightrightarrows g$,
+        $\exists N_2 > 0, \forall n, m > N_2, \forall x \in [a,b]$
+        $|f_n^{\prime}(x) - f_m^{\prime}(x)| < \frac{\ep}{2(b-a)}$,
+        then by the mean value theorem argument in Part 1
+        (applied to $f_n - f_m$ on the interval between $x_0$ and $x$),
+        $\forall n, m > N_2, \forall x \in [a,b] \setminus \{ x_0 \}$,
+        \begin{align*}
+            & \left|
+                (f_n(x) - f_m(x))
+                -
+                (f_n(x_0) - f_m(x_0))
+            \right|
+            < \frac{\ep}{2(b-a)} \cdot |x-x_0| \\
+            \implies & \left| h_n(x) - h_m(x) \right|  < \frac{\ep}{2(b-a)}
+        \end{align*}
+        where we divided both sides by $|x - x_0| > 0$.
+        Since $\ep > 0$ is arbitrary, $\{ h_n \}$ is uniformly Cauchy on
+        $[a,b] \setminus \{ x_0 \}$, hence converges uniformly there.
+        A uniform limit must agree with the pointwise limit, so
+        $h_n \rightrightarrows h$ on $[a,b] \setminus \{ x_0 \}$.
+    \end{itemize}
+
+    \textbf{Conclusion}: $x_0$ is an accumulation point of $[a,b] \setminus \{ x_0 \}$,
+    and for each $n$, since $f_n$ is differentiable at $x_0$,
+    \[
+        \lim_{x \to x_0} h_n(x) = f_n^{\prime}(x_0) \in \mathbb{R}.
+    \]
+    Since $h_n \rightrightarrows h$, by \ref{thm:unif-cvgt-1},
+    $\{ f_n^{\prime}(x_0) \}$ converges and
+    \[
+        \lim_{x \to x_0} h(x) = \lim_{n \to \infty} f_n^{\prime}(x_0).
+    \]
+    The left side is exactly $f^{\prime}(x_0)$ by definition of the derivative.
+    Hence $f$ is differentiable at $x_0$ and
+    $f^{\prime}(x_0) = \lim_{n \to \infty} f_n^{\prime}(x_0) = g(x_0)$.
+    Since $x_0 \in [a,b]$ was arbitrary, $f^{\prime} = g$ on $[a,b]$.
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+
+

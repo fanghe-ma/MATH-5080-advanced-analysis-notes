@@ -1,0 +1,468 @@
+%==============================================================================
+% MATH 5080
+% Class:        17
+% Date:         Oct 27nd
+%==============================================================================
+
+\subsection{Integrability and properties of the Riemann Integral}
+
+\begin{theorem}[Continuity implies integrability]
+    \label{thm:continuity-implies-integrability}
+    If $f$ is continuous on $[a,b]$ then $f \in R[a,b]$.
+\end{theorem}
+
+\begin{proof}
+    Fix $\ep > 0$, seek $p$ s.t. $U(p, f) - L(p, f) < \ep$.
+    \medskip
+
+    Since $f$ is uniformly continuous on $[a,b]$, $\exists \delta > 0$
+    s.t. 
+    \[
+        |x-y| < \delta, x,y \in [a, b] 
+        \implies 
+        |f(x) - f(y) | < \frac{\ep}{b-a}
+    \]
+    Let $p$ be s.t. $\lambda(p) < \delta$. Then
+    $ \left| M_i - m_i \right| < \frac{\ep}{b-a}, \forall i$.
+    Hence
+    \begin{align*}
+        U(p, f) - L(p, f) &= 
+        \sum\limits_{i}^{}  (M_i - m_i) \triangle x_i \\
+        & \le \frac{\ep}{b-a} \cdot (b-a) \\
+        & = \ep
+    \end{align*}
+\end{proof}
+
+\begin{theorem}[Monotonicty implies integrability]
+    \label{thm:monotonicity-implies-integrability}
+    If $f$ is monotone on $[a,b]$ then $f \in R[a,b]$.
+\end{theorem}
+
+\begin{proof}
+    Fix $\ep > 0$, seek $p$ s.t. $U(p, f) - L(p, f) < \ep$.
+    \medskip
+
+    Fix $n \in \mathbb{N}$, and construct partition $p$ s.t. 
+    $\triangle x_i = \frac{b-a}{n}$. WLOG $f$ increasing. 
+    Then $M = f(x_i), m_i = f(x_{i-1})$. 
+    Hence
+    \begin{align*}
+        U(p,f) - L(p, f) 
+        &= \frac{b-a}{n} \sum\limits_{i = 1}^{n} f(x_i) - f(x_{i - 1}) \\
+        &= \frac{b-a}{n} (f(b) - f(a))
+    \end{align*}
+    We can pick $n$ large enough ($n > \frac{b-a}{\ep} (f(b) - f(a))$)
+    such that the above is less than $\ep$.
+\end{proof}
+
+\begin{remark}
+    The converses of the above theorems 
+    (\ref{thm:monotonicity-implies-integrability},
+    \ref{thm:continuity-implies-integrability})
+    are not true. Integrability does not 
+    imply continuity or monotonicity.
+    \medskip
+
+    We will have a result that says changing the values of $f$
+    at finitely many points doesn't change integrability. 
+    We can construct many integrable functions that are not continuous
+    or monotone.
+\end{remark}
+
+\begin{theorem}[Finite discontinuities imply integrability]
+    \label{thm:finite-discontinuities-imply-integrability}
+    Let $f$ be bounded on $[a,b]$.
+    Suppose $f$ has only finitely many points of discontinuities then 
+    $f \in R[a,b]$.
+\end{theorem}
+
+\begin{proof}
+    \textit{
+        Split $[a,b]$ into two sets, the set containing
+        the finite discontinuities and the other set on 
+        which $f$ is uniformly continuous. 
+        We can make the first set narrow enough,
+        and use the boundedness of $f$.
+    }
+    \medskip
+
+    Fix $\ep > 0$, seek $p$ s.t. $U(p, f) - L(p, f) < \ep$.
+    \medskip
+
+    Let
+    \begin{itemize}
+        \item $M \coloneq \sup |f|$
+        \item $E$ denote the set of discontinuous points,
+        which is finite by assumption.
+    \end{itemize}
+    Construct $p$ such that each point in $E$ is covered by
+    $(x_{i_k - 1}, x_{i_k}), k = 1, \hdots N$,
+    and such that 
+    \[
+        \sum\limits_{k = 1}^{N} \triangle x_{i_k} < \frac{\ep}{4M}
+    \]
+    Consider the set $K \coloneq [a,b] \setminus \bigcup_{k=1}^N (x_{i_k - 1}, x_{i_k})$.
+    Then $K$ is compact, and $f$ is uniformly continuous on $K$.
+    Hence $\exists \delta > 0$ s.t. $x, y \in K, |x-y| < \delta \implies$
+    \[
+    |f(x) - f(y)| <  \frac{\ep}{2(b-a)}
+    \]
+    Take $p$ such that $\lambda (p) < \delta$, then consider 
+    $M_i - m_i$
+    \begin{itemize}
+        \item $\forall i, M_i - m_i \leq 2M$
+        \item $i \neq i_k \forall k \implies M_i - m_i < \frac{\ep}{2(b-a)}$ 
+    \end{itemize} 
+    Hence 
+    \begin{align*}
+        U(p, f) - L(p, f) 
+        < & \sum\limits_{i}^{} (M_i -m_i) \triangle x_i \\
+        \leq & 2M \cdot \frac{\ep}{4M} + \frac{\ep}{2(b-a)}(b-a) = \ep\\ 
+    \end{align*}
+\end{proof}
+
+\begin{example}
+    Let 
+    \[
+        f(x) = 
+        \begin{cases}
+            \sin \frac{1}{x}, \quad & x \neq 0 \\
+            0 , \quad  & x = 0
+        \end{cases}
+    \]
+    $f$ is integrable on any interval. 
+    \medskip
+
+    \textbf{Proof}: $f$ is continuous on $\mathbb{R} \setminus \{ 0 \} $.
+    Fix any $[a,b]$, consider two cases
+    \begin{itemize}
+        \item $0 \in [a, b]$: $f$ is bounded, apply \ref{thm:finite-discontinuities-imply-integrability}
+        \item $0 \notin [a,b]$: $f$ is continuous on $[a,b]$, apply \ref{thm:continuity-implies-integrability}
+    \end{itemize} 
+\end{example}
+
+\subsection{Properties of the Riemann Integral}
+
+\begin{theorem}[Properties of the Riemann Integral]
+    \label{thm:properties-of-riemann-integral}
+    If $f, g \in R[a,b]$ then 
+    \begin{enumerate}
+        \item \textbf{Linearity}: $\forall \alpha, \beta \in \mathbb{R}$
+        \[
+            \alpha f + \beta g \in R[a,b]
+        \]
+        and
+        \[
+            \int_{a}^{b} \alpha f + \beta g dx = 
+            \alpha \int_{a}^{b}  f dx +  
+            \beta \int_{a}^{b}  g dx 
+        \]
+        \item \textbf{Product perserves integrability}: $fg \in R[a,b]$
+        \item If $f(x) \geq g(x), \forall x \in [a,b]$, then 
+        \[
+            \int_{a}^{b}  fdx \geq \int_{a}^{b} gdx  
+        \]
+        \item $|f| \in R[a,b]$ and $ \left| \int_{a}^{b} fdx  \right| \leq \int_{a}^{b} |f| dx $.
+        \item If $m \leq f(x) \leq M, \forall x \in [a,b]$, then 
+        \[
+            m(b-a) \leq \int_{a}^{b} f dx \leq M(b-a) 
+        \]
+    \end{enumerate} 
+\end{theorem}
+
+\begin{remark}
+    \hfill
+    \begin{enumerate}
+        \item $|f| \in R[a,b] \not\implies f \in R[a,b]$.
+        \medskip
+
+        Consider
+        \[
+            f = \begin{cases}
+                1 & x \in \mathbb{Q} \\
+                -1 & x \in \mathbb{R} \setminus \mathbb{Q}
+            \end{cases}
+        \]
+        Then $|f| \equiv 1 \in R[a,b], f \notin R[a,b]$.
+        \item $f, g \in R[a,b] \not \implies \frac{f}{g} \in R[a,b]$
+        also $f, g \in R[a,b] \not \implies f(g) \in R[a,b]$.
+        \medskip
+
+        For $f / g$, we can construct $f, g$ such that $f/g$
+        is unbounded.
+        For $f(g)$, consider
+        \[
+            f(x) = \begin{cases}
+                1 & x = 0 \\
+                0 & x \neq 0
+            \end{cases}
+        \]
+        \[
+            g(x) = 
+            \begin{cases}
+                \frac{1}{p} & x \in [0, 1], x = \frac{q}{p},
+                p, q \text{ coprime integers} \\
+                0 & x \in (0, 1) \setminus \mathbb{Q} \\
+                1 & x = 0
+            \end{cases}
+        \]
+
+        Consider $f, g, f(g)$ on $[0,1]$. 
+        \begin{itemize}
+            \item $f$
+        is integrable by 
+        \ref{thm:finite-discontinuities-imply-integrability}.
+            \item $g$ is integrable. Fix $\ep > 0$, and se
+            seek $P$ fine enough such that $U(P, f) - L(P, f) < \ep$.
+            \medskip
+
+            By density of irrationals, for any $P$, $m_i = 0, \forall i$.
+            Hence $L(P,f) = 0, \forall P$.
+            \medskip
+
+            WTS $\exists P, U(P, f) < \ep$. Consider the points where
+            $g > \frac{\ep}{2} \iff \frac{1}{p} > \frac{\ep}{2} \iff p < \frac{2}{\ep}$.
+            For fixed $\ep$, there are finitely many such $p$,
+            and hence finitely many such $q / p$. 
+            \medskip
+
+            Say there are $N$ such points. Construct $P$ such that 
+            \begin{itemize}
+                \item each $(q/p)$ falls in exactly $(x_{i_k - 1}, x_{i_k}), k = 1, \hdots N$.
+                \item $\lambda (P) < \frac{\ep}{2N}$
+            \end{itemize} 
+            Then consider each $(x_{i-1}, x_i)$
+            \begin{itemize}
+                \item if it contains some $(q/p)$, $M_i \leq 1$, contributes
+                at most $\lambda (P)$
+                \item if it does not contain $(q/p)$, then $M_i \leq \frac{\ep}{2}$
+            \end{itemize} 
+            \begin{align*}
+                U(P, f) &= \sum\limits_{i}^{} M_i \triangle x_i \\
+                & \leq \frac{\ep}{2} \sum\limits_{i}^{} \triangle x_i
+                + \sum\limits_{k = 1}^{N}  \triangle x_{i_k} \\
+                & < \frac{\ep}{2} + (N) \frac{\ep}{2N} \\
+                & = \ep
+            \end{align*}
+            \item Consider $f(g)$, which is the Dirichlet function
+            and $\notin R[a,b]$
+        \end{itemize} 
+    \end{enumerate} 
+\end{remark}
+
+\begin{theorem}[Composition with continuous function preserves integrability]
+    \label{thm:composition-of-integrable-functions}
+    Let $g \in R[a,b], m \leq g \leq M$ ,
+    $f$ continuous on $[m, M]$,
+    then $f(g) \in R[a,b]$.
+\end{theorem}
+
+\begin{proof}
+    [
+        Proof of \ref{thm:properties-of-riemann-integral}
+        (1): Linearity
+    ]
+    WTS $\alpha f + \beta g \in R[a,b]$, and the 
+    integrals are additive. 
+    \begin{enumerate}
+        \item We first show that $\alpha f + \beta g \in R[a,b]$
+        Fix $\ep > 0$, seek $P$ s.t. $U(P, f + g) - L(P, f+ g) < \ep$.
+        \medskip
+
+        By assumption, $\exists P_f, P_g$ s.t. 
+        \begin{align*}
+            U(P_f, f) - L(P_f, f) < \frac{\ep}{2} \\
+            U(P_g, g) - L(P_g, g) < \frac{\ep}{2}
+        \end{align*}
+        Take their common refinement $P = P_f \cup P_g$
+        then
+        \begin{align*}
+            U(P, f + g) & \leq U(P, f) + U(P, g) \text{ by subaddivitity of supremums} \\
+            &\leq U(P_f, f) + U(P_g, g) \\
+            L(P, f + g) & \geq L(P, f) + L(P, g) \\
+            &\geq L(P_f, f) + G(P_g, g) \\
+        \end{align*}
+        Hence
+        \begin{align*}
+            U(P, f + g) - L(P, f + g) 
+            & \leq U(P_f, f) + U(P_g, g) - L(P_f, f) - L(P_g, g) \\
+            & = U(P_f, f) -L(P_f,f) +
+            U(P_g, g) -L(P_g,g) \\
+            &<\frac{\ep}{2} + \frac{\ep}{2}  = \ep
+        \end{align*}
+        \item We then show $\int_{a}^{b} \alpha f + \beta g dx =  $
+        $\alpha \int_{a}^{b} f dx + \beta \int_{a}^{b} g dx  $.
+        \medskip
+
+        By lemma, $\forall \ep, \exists \delta > 0$ s.t. $\forall \lambda(P) < \delta$,
+        \begin{align*}
+            \int_{a}^{b} f - \ep < L(P, f) < U(P, f) < \int_{a}^{b} f + \ep   \\
+            \int_{a}^{b} g - \ep < L(P, g) < U(P, g) < \int_{a}^{b} g + \ep   \\
+            \int_{a}^{b} f + g - \ep < L(P, f + g) < U(P, f + g) < \int_{a}^{b} f + g + \ep 
+        \end{align*}
+        Combining the first two equations, we have 
+        \[
+        \int_{a}^{b}  f + \int_{a}^{b}  g   - 2 \ep 
+        < L(P, f) + L(P, g) 
+        < U(P, f) + U(P, g)
+        \int_{a}^{b}  f + \int_{a}^{b}  g   + 2 \ep 
+        \]
+        Combining this with the third equation, we get
+        \begin{align*}
+            \int_{a}^{b} f + g - \ep < U(P, f + g) < U(P, f) + U(P, g) < \int_{a}^{b}  f + \int_{a}^{b} g + 2 \ep   \\
+            \int_{a}^{b} f + g + \ep > L(P, f + g) > L(P, f) + L(P, g) > \int_{a}^{b}  f + \int_{a}^{b} g - 2 \ep   \\
+        \end{align*}
+        Hence
+        \begin{align*}
+            \int_{a}^{b} f + g - \ep < \int_{a}^{b}  f + \int_{a}^{b} g + 2 \ep   \\
+            \int_{a}^{b} f + g + \ep > \int_{a}^{b}  f + \int_{a}^{b} g - 2 \ep   \\
+        \end{align*}
+        Therefore
+        \begin{align*}
+            & \int_{a}^{b} f + g < \int_{a}^{b}  f + \int_{a}^{b} g + 3 \ep   \\
+            & \int_{a}^{b} f + g > \int_{a}^{b}  f + \int_{a}^{b} g - 3 \ep   \\
+            \implies & \left|\int_{a}^{b}  f+ g - \left( 
+                \int_{a}^{b} f +  \int_{a}^{b} g 
+                \right)
+            \right| < 3 \ep
+        \end{align*}
+    \end{enumerate} 
+
+    Likewise, it remains to be shown that linear multiplication
+    preserves integrability.
+    \begin{enumerate}
+        \item We first show $cf \in R[a,b]$.
+        Fix $\ep > 0$. Seek $P$ s.t. $U(P, cf) < L(P, cf) < \ep$.
+        For any $P$,
+        \begin{align*}
+            U(P, cf) - L(P, cf) 
+            &= |c| \left( U(P, f) - L(P,f) \right)
+        \end{align*}
+        Hence, by integrability of $f$, we can pick $P$ s.t.
+        $U(P,f) - L(P,f) < \frac{\ep}{|c|}$, and we are done.
+        \item We then show $\int_{a}^{b} cf = c \int_{a}^{b} f  $.
+        By definition, $cf \in R[a,b]$ implies
+        $\forall \ep, \exists \delta, \forall \lambda (P) < \delta, \forall \xi$
+        \begin{align*}
+            & \left| \sum\limits_{i}^{} cf(\xi_i) \triangle x_i - \int_{a}^{b} cf  \right| < \ep \\
+            \implies
+            & \left| c\sum\limits_{i}^{} f(\xi_i) \triangle x_i - \int_{a}^{b} cf  \right| < \ep
+        \end{align*}
+        Also, by integrability of $f$, we have
+        \begin{align*}
+            & \left| \sum\limits_{i}^{} f(\xi_i) \triangle x_i - \int_{a}^{b} f  \right| < \ep \\
+            \implies
+            & \left| c\sum\limits_{i}^{} f(\xi_i) \triangle x_i - c\int_{a}^{b} f  \right| < |c| \ep
+        \end{align*}
+        Hence, letting $A$ denote the Riemann sum, we have two inequalities 
+        \begin{align*}
+            - \ep &< cA -  \int_{}^{} cf < \ep  \\
+            - |c| \ep &< cA - c \int_{}^{} f  < |c| \ep
+        \end{align*}
+        Combining the above inequalities, we get 
+        \[
+            \left| c \int_{a}^{b} f - \int_{a}^{b} cf   \right|  < \ep \left( |c| + 1 \right) 
+        \]
+        Since $\ep$ is arbitrary and $|c|$ is fixed, we have equality of the two integrals.
+    \end{enumerate} 
+\end{proof}
+
+
+\begin{proof}
+    [
+        Proof of \ref{thm:properties-of-riemann-integral}
+        (2): Product preserves integrability
+    ]
+WTS $fg \in R[a,b]$\\
+Since $4fg = (f + g)^2 - (f-g)^2$, by linearity and composition theorem (
+\ref{thm:composition-of-integrable-functions}), and taking $h(t) = t^2$
+which is continuous, we have integrability of $fg$
+\end{proof}
+
+\begin{proof}
+    [
+        Proof of \ref{thm:properties-of-riemann-integral}
+        (3): Integration preserves inequality
+    ]
+By linearity. Construct $h(x) \coloneq f(x) - g(x) \geq 0$.
+Then $h(x) \geq 0 \implies \int_{a}^{b} h \geq 0 $ by definition.
+\end{proof}
+
+\begin{proof}
+    [
+        Proof of \ref{thm:properties-of-riemann-integral}
+        (4): Taking absolute value preserves integrability.
+    ]
+$|f| \in R[a,b], \left| \int_{a}^{b} f  \right| \leq \int_{a}^{b} |f| $ \\
+We have integrability of $|f|$ by composition theorem since $f(t) = |t|$ is 
+continuous. 
+\medskip
+To show relative ordering, we use the fact that $-f \leq f$ and $f \leq |f|$.
+Hence $- \int_{a}^{b} f \leq \int_{a}^{b} |f|$, $\int_{a}^{b} f \leq \int_{a}^{b}  |f|  $.
+\end{proof}
+
+\begin{proof}
+    [
+        Proof of \ref{thm:properties-of-riemann-integral}
+        (5)
+    ]
+$m \leq f(x) \leq M \forall x \in [a,b] \implies $
+$m(b-a) \leq \int_{a}^{b} f \leq M(b-a) $. \\
+\medskip
+
+For any $P$, we have 
+\[
+    m(b-a) < L(P, f) < U(P,f) < M(b-a)
+\]
+By integrability of $f$, we have
+\[
+    L(P,f) \leq \underline{\int_{a}^{b}  }f = \int_{a}^{b} f 
+    = \overline{\int_{a}^{b}  }  f \leq U(P, f)
+\]
+Hence we have the desired inequality.
+\end{proof}
+
+\begin{proof}
+    [Proof of \ref{thm:composition-of-integrable-functions}]
+    \remind{add in}
+\end{proof}
+
+\begin{corollary}
+    Let $f \in R[a,b]$, and $g(x)$ be a function obtained by
+    changing the values of $f$ at finitely many points. Then
+    $g \in R[a,b]$ and 
+    \[
+        \int_{a}^{b} g(x) dx = \int_{a}^{b} f(x) dx  
+    \]
+\end{corollary}
+
+\begin{remark}
+    We cannot apply this and \ref{thm:continuity-implies-integrability}
+    to prove \ref{thm:finite-discontinuities-imply-integrability},
+    because we might not always be able to construct a continuous function
+    by changing finitely many points. 
+    \medskip
+
+    For example
+    \[
+        f(x) = \begin{cases}
+            \sin \frac{1}{x} & x \neq 0 \\
+            0 & x = 0
+        \end{cases}
+    \]
+    has a discontinuity of the second type at $x = 0$.
+    We cannot hope to make it continuous at $x = 0$.
+    However, boundedness and \ref{thm:finite-discontinuities-imply-integrability}
+    give us integrability.
+\end{remark}
+
+
+
+
+
+
+
+
+
+
+

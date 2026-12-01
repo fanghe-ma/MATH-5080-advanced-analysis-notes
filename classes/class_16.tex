@@ -1,0 +1,506 @@
+%==============================================================================
+% MATH 5080
+% Class:        16
+% Date:         Oct 22nd
+%==============================================================================
+
+\newpage
+
+\section{Riemann Integral}
+
+\subsection{Definition of Riemann integrability}
+
+\begin{definition}[Partition, radius of a partition]
+    Let $[a,b]$ be an interval. A 
+    \textbf{partition} $p$ of $[a, b]$ is 
+    a finite set of points $x_0, \hdots x_n$ s.t. 
+    \[
+        a = x_0 < x_1 < x_2 < \hdots < x_{n -1} < x_n = b
+    \]
+    We write $\triangle x_i = x_i - x_{i - 1}, i = 1, 2, \hdots n$,
+    and we define the radius of the partition as 
+    \[
+        \lambda (p) = \max_{1 \leq i \leq n} \{ \triangle x_i \}
+    \]
+\end{definition}
+
+
+\begin{definition}[Riemann Integrability]
+    Let $f: [a,b] \to \mathbb{R}$. 
+    If there exists $I \in \mathbb{R}$ s.t. 
+    $\forall \ep > 0, \exists \delta > 0$ s.t.
+    $\forall$ partition $p$ of $[a, b]$ with 
+    $\lambda (p) < \delta$,
+    $\forall \xi_i \in [x_{i-1}, x_i]$,
+    $i = 1, \hdots n$,
+    there holds
+    \[
+        \left| \sum\limits_{i = 1}^{n} f(\xi_i) \triangle x_i - I \right| 
+        < \ep
+    \]
+    then $f$ is said to be \textbf{Riemann integrable}
+    on $[a, b]$,
+    denoted $f \in R[a,b]$
+    and $I \coloneq \int_{a}^{b} f(x) dx $
+    is called the \textbf{definite integral}
+    of $f$ on $[a,b]$.
+\end{definition}
+
+\begin{remark}
+    Riemann integrability means that the Riemann sum
+    $\sum\limits_{i = 1}^{n} f(\xi_i) \triangle x_i$
+    converges to $I$ as $\lambda(p) \to 0$,
+    and $I$ is independent of the choice of $p$
+    or choices of $\{ \xi_i \} $.
+\end{remark}
+
+\begin{theorem}[Riemann integrability implies boundedness]
+    \label{thm:integrability-implies-boundedness}
+    If $f \in R[a,b]$ then $f$ is bounded on $[a,b]$.
+\end{theorem}
+
+\begin{remark}
+    The converse is not true. Boundedness does not imply
+    integrability.
+    \medskip
+
+    \textbf{E.g.}: the Dirichlet function
+    \[
+        f(x) = \begin{cases}
+            1 \text{ if } x \in \mathbb{Q}, \\
+            0 \text{ if } x \in \mathbb{R} \setminus \mathbb{Q}, \\
+        \end{cases}
+    \]
+
+    We claim that this is not integrable on $[0, 1]$.\\
+    Let $p$ be any partition of $[0, 1]$,
+    $0 = x_0 < x_1 < \hdots < x_n = 1$.
+    If $\xi_i \in [x_{i - 1}, x_i]$ is in $\mathbb{Q}$, then 
+    $\sum\limits_{ i = 1}^{n} f(\xi_i) \triangle_i =$
+    $\sum\limits_{ i = 1}^{n}  \triangle x_i = 1$.
+    If $\xi_i \in \mathbb{R} \setminus \mathbb{Q}$, then 
+    $\sum\limits_{i = 1}^{n} f(\xi_i) \triangle x_i = 0$.
+    Hence $\sum\limits_{ i = 1}^{n} f(\xi_i) \triangle x_i$
+    does not have a limit as $\lambda (p) \to 0 \implies f \notin R[0,1]$.
+\end{remark}
+
+\begin{proof}[Proof of \ref{thm:integrability-implies-boundedness}]
+    Suppose $f$ is unbounded on $[a,b]$.
+    For any partition $p$, $\exists i_0, 1 \leq i_0 \leq n$
+    s.t. $f$ is unbounded on $[x_{i_0 - 1}, x_{i_0}]$.
+    Take any $\xi_i \in [x_{i -1}, x_i]$, $\forall i \neq i_0$.
+    Let 
+    \[
+        M_1 \coloneq \sum\limits_{i = 1, i \neq i_0}^{n} 
+        f(\xi_i) \triangle x_i
+    \]
+    Now, $\forall M > 0$, since $f$ is unbounded on $[x_{i_0 - 1}, x_{i_0}]$,
+    $\exists \xi_{i_0} \in [x_{i_0 - 1}, x_{i_0}]$ s.t. 
+    \[
+        f(\xi_{i_0}) > \frac{M + |M_1|}{\triangle x_{i_0}}
+    \]
+    Hence
+    \[
+        \left| 
+            \sum\limits_{i = 1}^{n} f(\xi_i) \triangle x_i
+        \right| 
+        = 
+        \left| 
+            M_1 + f(\xi_{i_0}) \triangle x_{i_0}
+        \right| 
+        \geq \left| f(\xi_{i_0}) \right| \cdot \triangle x_i - |M_1| > M
+    \]
+    Hence the Riemann sum of $f$ on $[a,b]$ does not converge to any 
+    $I \in \mathbb{R}$ as $\lambda (p) \to 0$.
+\end{proof}
+
+\begin{definition}[Upper and lower sum]
+    Let $f$ be bounded on $[a, b]$, let $p$
+    be a partition.
+    \[
+        M_i \coloneq \sup_{x_{i-1} \leq x \leq x_i} f(x)
+    \]
+    \[
+        m_i \coloneq \inf_{x_{i-1} \leq x \leq x_i} f(x)
+    \]
+    We define the \textbf{upper sum} as 
+    \[
+        U(p, f) = \sum\limits_{i = 1}^{n}  M_i \triangle x_i
+    \]
+    and the \textbf{lower sum} as
+    \[
+        L(p, f) = \sum\limits_{i = 1}^{n}  m_i \triangle x_i
+    \]
+\end{definition}
+
+\begin{remark}
+    Fix $p$, let $\sum\limits_{}^{} f(\xi_i) \triangle x_i$
+    be any Riemann sum, then 
+    \[
+        L(p, f) \leq \sum\limits_{}^{} f(\xi_i) \triangle x_i \leq U(p, f)
+    \]
+    Moreover, if $f$ is continuous on $[a,b]$, 
+    then $\forall i, \exists \xi_i, \eta_i \in [x_{i-1}, x_i]$
+    s.t. 
+    $f(\xi_i) = M_i, f(\eta_i) = m_i$,
+    and
+    $U(p,f)$ and $L(p, f)$ are both Riemann sums.
+\end{remark}
+
+\begin{definition}[Common refinement]
+    We say that $p^*$ is a refinement of $p$ if $p \subset p^*$.
+    Given two partitions $p_1, p_2$, we say that $p^* \coloneq p_1 \cup p_2$
+    is their \textbf{common refinement}.
+\end{definition}
+
+\begin{proposition}[Refinements reduce the upper sum and enlarges the lower sum].
+    \label{prop:integrals-1}
+    If $p \subset p^*$, then $U(p, f) \geq U(p^*, f)$
+    and $L(p, f) \leq L(p^*, f)$
+\end{proposition}
+
+\begin{proof}
+    Suffices to show for the upper sum. The result for the lower sum
+    follows by considering $-f$.
+    \medskip
+
+    We consider the case where $p^* = p \cup \{ x^{\prime} \} $.
+    Let $p$ be $a = x_0 < x_1 < \hdots x_n = b$ and 
+    $x_{i_0 -1} < x^{\prime} < x_{i_0}$.
+    Then 
+    \[
+        M_{i_0} = \sup_{x_{i_0 - 1} \leq x \leq x_{i_0}}  f(x)
+    \]
+    Denote 
+    \[
+        M_{i_0}^{\prime} = \sup_{x_{i_0 - 1} \leq x \leq x^{\prime}}f(x)
+    \]
+    \[
+        M_{i_0}^{\prime \prime} = \sup_{x^{\prime} \leq x \leq x_{i_0}} f(x)
+    \]
+    Since 
+    $M_{i_0}^{\prime} \leq M_{i_0}$ and
+    $M_{i_0}^{\prime \prime} \leq M_{i_0}$,
+    hence 
+    \begin{align*}
+        U(p, f) - U(p^*, f) 
+        &= M_{i_0} \triangle x_{i_0} - \left[ 
+            M_{i_0}^{\prime}(x^{\prime} - x_{i_0 - 1}) +
+            M_{i_0}^{\prime \prime}(x_{i_0} - x^{\prime})
+        \right]  \\
+        & \geq M_{i_0} \left( 
+            \triangle x_{i_0} + x_{i_0 - 1} - x_{i_0}
+        \right)  \\
+        &= 0
+    \end{align*}
+\end{proof}
+
+\begin{definition}[Upper and lower integral]
+    The \textbf{upper integral} of $f$ on $[a,b]$ is defined as
+    \[
+        \overline{\int_{a}^{b}  }  f(x) dx 
+        \coloneq \inf_p U(p, f)
+    \]
+    The \textbf{lower integral} is defined as
+    \[
+        \overline{\int_{a}^{b}  }  f(x) dx 
+        \coloneq \sup_p L(p, f)
+    \]
+\end{definition}
+
+\begin{remark}
+    \begin{itemize}
+        \item Proposition \ref{prop:integrals-1} tells us that $U(p, f)$
+        decreases as $\lambda(p) \to 0$. 
+        \item We know the upper and lower integrals always exist, 
+        because 
+        $f \in R[a,b] \implies f$  bounded $\implies \exists m, M$ s.t. 
+        $m \leq f(x) \leq M, \forall x \in [a,b]$ . Hence $\forall p$,
+        $m(b - a) \leq L(p, f) \leq U(p, f) \leq M(b-a)$.
+        Hence the infimum $\inf_p U(p,f)$ and supremum $\sup_p L(p, f)$
+        always exist.
+    \end{itemize} 
+\end{remark}
+
+\begin{proposition}[Ordering of lower and upper sums / integrals]
+    \label{prop:integrals-2}
+    For any partitions $p_1, p_2$, we have
+    \[
+        L(p_1, f) \leq U(p_2, f)
+    \]
+    \[
+        \underline{\int_{a}^{b}  }f(x) dx \leq
+        \overline{\int_{a}^{b}  } f(x) dx
+    \]
+\end{proposition}
+
+\begin{proof}
+    Let $p^*$ be the common refinement of $p_1, p_2$.
+    Then $p_1 \subset p^*, p_2 \subset p^*$. 
+    From \ref{prop:integrals-1}, we have 
+    \[
+        L(p_1, f) 
+        \leq L(p^*, f)
+        \leq U(p^*, f)
+        \leq U(p_2, f)
+    \]
+    Since $p_1, p_2$ arbitrary, we also have 
+    \begin{align*}
+        \underline{\int_{a}^{b}  }f(x) dx 
+        = \sup_{p_1} L(p_1, f)
+        \leq 
+        \inf_{p_2} U(p_2, f)
+        = 
+        \overline{\int_{a}^{b}  } f(x) dx
+    \end{align*}
+\end{proof}
+
+\begin{theorem}[Characterizations of Riemann Integrability]
+    \label{thm:characterizations-of-riemann-integrability}
+    Let $f: [a, b] \to \mathbb{R}$ be bounded. TFAE
+    \begin{enumerate}
+        \item $f \in R[a,b]$
+        \item $\underline{\int_{a}^{b}  }f(x) dx = \overline{\int_{a}^{b}  }f(x) dx $
+        \item $\forall \ep > 0, \exists p$ s.t. $U(p, f) - L(p, f) < \ep$.
+    \end{enumerate} 
+\end{theorem}
+
+\begin{remark}
+    With (3), it now suffices to find one $p$ that works
+    instead of having to check all partitions. Moreover,
+    for fixed $p$, it suffces to calculate the upper 
+    and lower sums, instead of checking all Riemann sums.
+\end{remark}
+
+The proof of the above theorem will require the following lemma.
+
+\begin{lemma}
+    [All upper sums converge to the upper integral]
+    \label{lemma:integrals-1}
+    $\forall \ep > 0, \exists \delta > 0$ s.t. $\forall p$ s.t. $\lambda(p) < \delta$,
+    there holds 
+    \begin{align*}
+        0 \leq U(p, f) - \overline{\int_{a}^{b}  } f(x) dx < \ep \\
+        0 \leq \overline{\int_{a}^{b}  } f(x) dx - L(p, f) < \ep
+    \end{align*}
+\end{lemma}
+
+\begin{remark}
+    The definition of the upper integral guarantees that there is 
+    a sequence of partitions $\{ p_i \} $ s.t. $U(p_i, f) \to \inf_p U(p, f)$
+    $ = \overline{\int_{a}^{b}  }f dx $. 
+    \medskip
+
+    This lemma is saying that \textbf{all} partitions, as $\lambda (p) \to 0$
+    will yield $U(p, f) \to \overline{\int_{a}^{b}  } f(x) dx $.
+\end{remark}
+
+\begin{proof}[Proof of \ref{lemma:integrals-1}]
+    Suffices to show the upper integral result.
+    The lower integral result follows by considering $-f$.
+    \medskip
+
+    Fix $\ep > 0$. Since $\overline{\int_{a}^{b}  } f$ is
+    defined as an infimum, $\exists p_1$ s.t. 
+    \[
+        0 \leq U(p_1, f) - \overline{ \int_{a}^{b} }f < \frac{\ep}{2}
+    \]
+    Let $p$ be any partition, and let $p^* = p \cup p_1$. 
+    Since $ \overline{ \int_{a}^{b}  }f$ is an infimum, we have
+    \begin{align*}
+        & U(p^*, f) \geq \overline{ \int_{a}^{b}  }f  \\
+        \implies
+        & 0 \leq U(p^*, f) - \overline{ \int_{a}^{b}  } f \\
+        \implies
+        & 0 \leq 
+        U(p^*, f) - \overline{ \int_{a}^{b}  } f
+        \leq
+        U(p, f) - \overline{ \int_{a}^{b}  } f
+    \end{align*}
+    To show 
+    \[
+        U(p, f) - \overline{ \int_{a}^{b}  } f \leq \ep
+    \]
+    we have
+    \begin{align*}
+        U(p, f) - \overline{ \int_{a}^{b}  } f 
+        & = 
+        \left[ U(p, f) - U(p^*, f) \right] 
+        + 
+        \underbrace{\left[ U(p^*, f) - U(p_1,f) \right]}_{\leq 0}
+        + 
+        \underbrace{
+        \left[ U(p_1, f) - \overline{ \int_{a}^{b} } f\right] 
+        }_{\leq \frac{\ep}{2}}
+    \end{align*}
+    Hence it remains to be show that 
+    $\exists \delta > 0, \forall \lambda (p) < \delta, $
+    $U(p, f) - U(p^*, f) < \frac{\ep}{2}$.
+
+    \medskip
+
+    Let 
+    \begin{itemize}
+        \item $p$ be $a = x_0 < x_1 < \hdots x_n = b$
+        \item $p_1$ be $a = x_0^{\prime} < x_1^{\prime} < \hdots x_N^{\prime} = b$
+    \end{itemize} 
+    Consider $U(p, f) - U(p^*, f)$, and in particular the interval
+    $(x_{i-1}, x_i)$.
+    \begin{itemize}
+        \item If $(x_{i-1}, x_i)$ does not contain any $x_j^{\prime}$, then
+        the $(x_{i-1}, x_i)$ contribute nothing to $U(p, f) - U(p^*,f)$.
+        \item Otherwise, it contributes something to the difference between the two upper sums.
+    \end{itemize} 
+
+    \medskip
+
+    Let $\delta_1 \coloneq \min_{1 \leq i \leq n} \triangle x_i^{\prime}$. 
+    Then $\forall \lambda (p) < \delta_1$, each $(x_{i-1}, x_i)$
+    contains at most one $x_j^{\prime}$. 
+
+    \medskip
+
+    Using $M \coloneq \sup_{a \leq x \leq b}f(x), m \coloneq \inf_{a \leq x \leq b} f(x)$.
+    Then, the contribution of $(x_{i -1}, x_i)$ to $U(p, f) - U(p^*,f)$
+    is 
+    \begin{align*}
+        & M_i \triangle x_i - 
+        \left[ 
+            \left(\sup_{x_{i - 1} \leq x \leq x_j^{\prime}} f(x)\right)
+            (x_j^{\prime} - x_{i - 1})
+            +
+            \left(\sup_{x_j^{\prime} \leq x \leq x_{i}} f(x)\right)
+            (x_i - x_{j}^{\prime})
+        \right]  \\
+        \leq & M_i \triangle x_i - 
+        \left[ 
+            m
+            (x_j^{\prime} - x_{i - 1})
+            +
+            m
+            (x_i - x_{j}^{\prime})
+        \right]  \\
+        = & M_i \triangle x_i - m \triangle x_i \\
+        = & (M_i - m) \triangle x_i \\
+        \leq & (M - m) \triangle x_i \\
+        \leq & (M - m) \triangle \lambda (p)
+    \end{align*}
+    There are at most $N-1$ points of $p_1$ not contained in $p$.
+    So $0 \leq U(P, f) - U(P^*, f) \leq (N-1)(M-m)\lambda(P)$.
+    \medskip
+
+    Take $\delta = \min \left( \delta_1, \frac{\ep}{2 (N-1)(M-m)} \right) $.
+    Then $\lambda(P) < \delta \implies U(P, f) - U(P^*, f) < \frac{\ep}{2}$
+\end{proof}
+
+\begin{proof}[Proof of \ref{thm:characterizations-of-riemann-integrability}]
+    \begin{enumerate}
+        \item (1) $\implies$ (2): 
+        \textit{For any $p$, we can find $\xi_i$'s such that the Riemann sum
+        is arbitrarily close to $U(p,f)$ or $L(p, f)$.}
+        \medskip
+
+        Assume $f \in R[a,b]$, denote $I = \int_{a}^{b} f(x)dx $. 
+        By definition, $\forall \ep, \exists \delta > 0$ s.t. 
+        $\lambda (p) < \delta \implies$
+        \[
+            \left| 
+                \sum\limits_{}^{} f(\xi_i) \triangle x_i - I
+            \right| 
+            < \ep, \forall \xi_i \in [x_{i - 1}, x_i], i = 1, \hdots n
+        \]
+        By definition of supremum and infimum, for any $i$, 
+        $\exists \xi_i^{\prime}, \xi_i^{\prime \prime} \in [x_{i - 1}, x_i]$ 
+        s.t. 
+        \begin{align*}
+            f(\xi_i^{\prime}) \geq M_i - \frac{\ep}{b-a} \\
+            f(\xi_i^{\prime \prime}) \leq m_i + \frac{\ep}{b-a} \\
+        \end{align*}
+        Therefore
+        \begin{align*}
+            & \overline{\int_{a}^{b}  }  f(x) dx - \ep 
+            \leq U(p, f) - \ep 
+            \leq \sum\limits_{}^{} f(\xi_i^{\prime}) \triangle x_i 
+            \le I + \ep \\
+            & \underline{\int_{a}^{b}  }  f(x) dx + \ep 
+            \geq L(p, f) + \ep 
+            \geq \sum\limits_{}^{} f(\xi_i^{\prime \prime}) \triangle x_i 
+            \ge I - \ep \\
+            \implies & 
+            0 \leq 
+            \overline{ \int_{a}^{b}  } f(x) dx - 
+            \underline{\int_{a}^{b}  }f(x) dx 
+            \le (I + 2 \ep ) - (I - 2 \ep) 
+            = 4 \ep
+        \end{align*}
+        Since this is true for all $\ep > 0$, we have the equality of the upper
+        and lower integral.
+        \item (2) $\implies$ (1)
+        Denote $I = \underline{\int_{a}^{b}  }f dx = \overline{\int_{a}^{b}  }fdx$.
+        Fix $\ep > 0$, seek $\delta > 0$ s.t. $\lambda (p) < \delta \implies$
+        $ \left| \sum\limits_{}^{}f(\xi_i) \triangle x_i - I  \right| < \ep $.
+        \medskip
+
+        By lemma above, we can find $\delta$ such that $\lambda(p) < \delta$
+        implies the upper sum and upper integral are \textit{close}.
+        We then use the fact that (1) upper and lower sums bound all Riemann
+        sums and (2) the upper and lower integrals are equal.
+        \medskip
+
+        Concretely, by lemma, $\exists \delta > 0$ s.t. $\lambda(p) < \delta \implies$
+        $\forall \xi_i \in [x_{i-1}, x_i]$, 
+        \begin{align*}
+            & \underline{\int_{a}^{b}  } fdx - \ep 
+            \le L(p, f)
+            \leq 
+            \sum\limits_{}^{} f(\xi_i) \triangle x_i 
+            \leq U(p, f)
+            \le \overline{\int_{a}^{b}  }fdx + \ep \\
+            \implies & \left| 
+                \sum\limits_{}^{} f(\xi_i) \triangle x_i - I
+            \right|  < \ep
+        \end{align*}
+        \item (2) $\implies$ (3)
+        Denote $I = \overline{\int_{a}^{b}  }f dx = \underline{\int_{a}^{b}  }f dx  $.
+        Fix $\ep > 0$, by definition of upper and lower integrals,
+        $\exists p_1, p_2$ s.t. 
+        \begin{align*}
+            I \leq U(p_1, f) < I + \frac{\ep}{2} \\
+            I \geq L(p_2, f) > I - \frac{\ep}{2} \\
+        \end{align*}
+        Take $p^* = p_1 \cup p_2$. From \ref{prop:integrals-1},
+        we have
+        \begin{align*}
+            U(p^*, f) \leq U(p_1, f) < I + \frac{\ep}{2} 
+            = (I - \frac{\ep}{2}) + \ep \\
+            < L(p_2, f) + \ep 
+            \leq L(p^*, f) + \ep
+        \end{align*}
+        \item (3) $\implies$ (2):
+        For any $p$, we have 
+        \begin{align*}
+            & L(p, f) \leq \underline{\int_{a}^{b}  } f dx 
+            \leq \overline{\int_{a}^{b}  }  f dx 
+            \leq U(p, f)  \\
+            \implies & 0 \leq 
+            \overline{\int_{a}^{b}  }  f\ dx - \underline{\int_{a}^{b}  } f\ dx
+            \leq U(p, f) - L(p, f)
+        \end{align*}
+        By assumption, (3) says there exists a particular $p$ s.t. 
+        $U(p, f) - L(p, f) < \ep$.
+        Since $\ep$ is arbitrary, we have $ \overline{\int_{a}^{b}  }f\ dx - \underline{\int_{a}^{b}  } f\ dx$.
+    \end{enumerate}
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+
+
+

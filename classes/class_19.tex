@@ -1,0 +1,383 @@
+%==============================================================================
+% MATH 5080
+% Class:        19
+% Date:         Nov 5th
+%==============================================================================
+
+\newpage
+
+\section{Sequences and Series of Functions}
+
+\subsection{Definitions}
+
+\begin{definition}[Pointwise convergence]
+    \hfill
+    \begin{enumerate}
+        \item \textbf{Pointwise convergence of a sequence of functions}:
+        Let $ \{ f_n(x) \} $ be a sequence of functions defined on a set
+        $D$ and suppose $\forall x \in D$,
+        the sequence of numbers $ \{ f_n(x) \} $ converges to a 
+        limit $f(x) \in \mathbb{R}$, then 
+        $f(x)$ is a function defined on $D$ s.t. 
+        \[
+            f(x) \coloneq \lim_{n \to \infty}f_n(x), \quad \forall x \in D
+        \],
+        we say that $\{ f_n \} $ \textbf{converges on $D$ pointwisely to the limit
+        function $f$}.
+        \item \textbf{Pointwise convergence of a series of functions}:
+        Similarly, if $ \sum\limits_{n = 1}^{\infty} f_n(x)$ converges at every 
+        $x \in D$ and define $S(x) = \sum\limits_{n = 1}^{\infty} f_n(x)$, then
+        $S$ is called the \textbf{sum of the series $\sum\limits_{}^{} f_n(x)$}
+        and we say $\sum\limits_{}^{} f_n(x)$ converges to the sum $S(x)$
+        pointwisely on $D$.
+    \end{enumerate}
+\end{definition}
+
+\begin{example}
+    Consider $f_n(x) = x^n$ on $D = (-1, 1]$. 
+    \begin{itemize}
+        \item $\forall |x| < 1, \lim_{n \to \infty}f_n(x) = 0 \implies f_n(x) \to 0$
+        \item $x = 1 \implies f_n(x) = 1 \forall n \implies f_n(x) \to 1$
+    \end{itemize} 
+    Hence $ \{ f_n \} $ conveges pointwisely on $D$ to 
+    \[
+        f(x) = \begin{cases}
+            0 & |x| < 1 \\
+            1 & x = 1
+        \end{cases}
+    \]
+\end{example}
+
+\begin{definition}[Domain of convergence]
+    We call $D$ the \textbf{domain of convergence} of a sequence of functions 
+    $\{ f_n \} $ if $D$ is the largest set of $x$ where $f_n(x)$ converges.
+\end{definition}
+
+
+\begin{remark}
+    $f_n(x) = x^n$ has domain of convergence equal to $D = (-1, 1]$.
+    It can be checked that $\forall x \notin D$, $f_n(x)$ does not converge
+    to any limit function.
+\end{remark}
+
+\begin{remark}
+    Suppose $\lim_{n \to \infty} f_n(x) = f(x)$ on $D$, we want to know 
+    \begin{itemize}
+        \item Does $f_n$ continuous imply $f$ continuous?
+        \begin{align*}
+            & f_n \text{ continuous } \overset{?}{\implies} f \text{ continuous} \\
+            \iff & \lim_{x \to c} \lim_{n \to \infty} f_n(x) \overset{?}{=} \lim_{n \to \infty} \lim_{x \to c}f_n(x)
+        \end{align*}
+        \item Does $f_n$ integrable imply $f$ integrable, and 
+        \begin{align*}
+            \lim_{n \to \infty} \int_{a}^{b}  f_n(x) dx 
+            \overset{?}{=}
+            \int_{a}^{b} \lim_{n \to \infty} f_n (x) dx 
+            = \int_{a}^{b} f(x) dx  
+        \end{align*}
+    \end{itemize} 
+        \item Does $f_n$ differentiable imply $f$ differentiable, and 
+        \begin{align*}
+        & \lim_{n \to \infty}f_n^{\prime}(x) \overset{?}{=} f^{\prime}(x) \\
+        \iff & 
+        \lim_{n \to \infty} \lim_{y \to x} \frac{f_n(y) - f_n(x)}{y - x} 
+        \overset{?}{=}
+        \lim_{y \to x} 
+        \lim_{n \to \infty} 
+        \frac{f_n(y) - f_n(x)}{y - x} 
+        \end{align*}
+\end{remark}
+
+\begin{example}
+    $f_n$ continuous and $f_n \to f$ does not imply $f$ continuous. For example,
+    take $f_n(x) = x^n $ on $D = (-1, 1]$.
+    \medskip
+
+    Then $f_n =
+        \begin{cases}
+        0 & |x| < 1 \\ 1 & x = 1
+        \end{cases}$.
+    \medskip
+
+    $f_n$ continuous but $f$ not continuous.
+\end{example}
+
+\begin{example}
+    $f_n$ integrable and $f_n \to f$ does not imply
+    $f$ integrates to the same integral.
+
+    For example, take $f_n = nx (1 - x^2)^n$ on $D = (-1, 1]$.
+    \medskip
+
+    We can show that 
+    \begin{itemize}
+        \item $f_n \to f \equiv 0$ on $D$
+        \item $\lim_{n  \to \infty} \int_{a}^{b} f_n(x) dx = \frac{1}{2} \neq 0 $
+    \end{itemize} 
+    \medskip
+
+    We first show that $\lim_{n \to \infty} f_n(x) = f(x) \equiv 0$.
+    At $x= 0 $ and $x = 1$, $f_n(x) = 0 \forall n$. 
+    At $x \in (0, 1)$, 
+    let $a_n = nx (1-x^2)^n$
+    we have, by ratio test, 
+    \begin{align*}
+        \lim_{n \to \infty} \frac{a_{n + 1}}{a_n}
+        &= \lim_{n \to \infty} \frac{(n+1)x(1-x^2)^{n+1}}{nx(1-x^2)^n} \\
+        &= \lim_{n \to \infty} \left( 1 + \frac{1}{n} \right) (1-x^2) \\
+        &= 1-x^2 < 1
+    \end{align*}
+    Hence
+    \begin{align*}
+        & \lim_{n \to \infty} \frac{a_{n + 1}}{a_n} = 0  \\
+        \implies & \limsup_{n \to \infty} \frac{a_{n + 1}}{a_n} = 0 \\
+        \implies & \sum\limits_{n = 1}^{\infty} a_n \text{ converges} \\
+        \implies & \lim_{n \to \infty} a_n = 0
+    \end{align*}
+    \medskip
+
+    We then show that 
+    \[
+        \lim_{n \to \infty} \int_{0}^{1}  f_n(x) dx 
+        \neq
+        \int_{0}^{1}  \lim_{n \to \infty}   f_n(x) dx 
+    \]
+    The RHS is $\int_{0}^{1} 0 dx = 0 $.
+    The LHS is 
+    \begin{align*}
+        \lim_{n \to \infty}\int_{0}^{1}  f_n(x) dx 
+        &= 
+        \lim_{n \to \infty} \int_{0}^{1}  nx(1-x^2)^n dx \\
+        &= 
+        \lim_{n \to \infty} \int_{1}^{0}  \left( - \frac{n}{2} \right)y^n dy \\
+        &= \lim_{n \to \infty} \left. \frac{y^{n+1}}{n+1} \right|_{1}^{0} \\
+        &=  \lim_{n \to \infty} \frac{n}{2(n+1)} \\
+        &= \frac{1}{2}
+    \end{align*}
+\end{example}
+
+
+\begin{example}
+    $f_n$ differentiable and $f_n \to f$ does not imply $f$ differentiable. 
+    For example,
+    take $f_n(x) = x^n $ on $D = (-1, 1]$.
+    \medskip
+
+    Then $f_n =
+        \begin{cases}
+        0 & |x| < 1 \\ 1 & x = 1
+        \end{cases}$.
+    \medskip
+
+    $f_n$ differentiable but $f$ not differentiable at $x = 1$.
+\end{example}
+
+
+
+\subsection{Power Series}
+
+\begin{definition}[Power Series]
+    Let $ \{ C_n \} \in \mathbb{R}$. The series 
+    $\sum\limits_{n = 0}^{\infty} C_n x^n$ is called a power series.
+    The numbers $ \{ C_n \} $ are called coefficients of the series.
+\end{definition}
+
+\begin{remark}
+    \remind{Add in}
+\end{remark}
+
+\begin{example}
+    $\sum\limits_{n=0}^{\infty} x^n$, i.e. $c_n = 1, \forall n$
+    this is a geometric series. It coverges absolutely at $|x| < 1$,
+    and diverges at $|x|> 1$.
+    Subsequent results show that this behavior is universal for power series.
+\end{example}
+
+\begin{theorem}
+    [Convergence of power series implies absolute convergence on subinterval]
+    \label{thm:power-series-1}
+    If $ \sum\limits_{ n = 0}^{\infty} C_nx^n$ converges at $x = x_0 \neq 0$,
+    then it converges absolutely at all $x \in (-|x_0|, |x_0|)$.
+\end{theorem}
+
+\begin{proof}
+    $\sum\limits_{}^{} C_n x_0^n$ converges $\implies$
+    $\lim_{n \to \infty} C_n x_0^n = 0$ $\implies$
+    $C_n x_0^n$ bounded. Hence $\exists M > 0$ s.t. 
+    $|C_n x_0^n| \leq M, \forall n$. 
+    \medskip
+
+    Fix any $x \in (-|x_0|, |x_0|)$, since $x_0 \neq 0$, we have $\forall n$
+    \begin{align*}
+        |C_n x^n| = 
+        |C_n x_0^n| \cdot \left| \frac{x}{x_0} \right|^n 
+        \leq
+        M \cdot \left| \frac{x}{x_0} \right|^n 
+    \end{align*}
+    Since $ \left| \frac{x}{x_0} \right| < 1$, 
+    $ \sum\limits_{}^{} \left| \frac{x}{x_0} \right|^n $ is a
+    convergent geometric series. 
+    Hence 
+    $ \sum\limits_{}^{} M \left| \frac{x}{x_0} \right|^n $ converges.
+    By comparison test, 
+    \begin{align*}
+        C_n x^n \leq M x^n, \forall n \implies 
+        \sum\limits_{}^{} |C_n x^n| \text{ converges}
+    \end{align*}
+\end{proof}
+
+\begin{corollary}
+    If $ \sum\limits_{ }^{} C_n x^n$ diverges at $x = x_0$,
+    then it diverges at all $x$ s.t. 
+    $|x| > |x_0|$.
+\end{corollary}
+
+\begin{definition}[Radius of convergence of power series]
+    Givem $\sum\limits_{}^{} C_n x^n$ a power series, let 
+    \[
+        R \coloneq \sup \{ |x| : \sum\limits_{}^{} C_n x^n  \text{ converges}\} 
+    \]
+    then we say that $R$ is the \textbf{radius of convergence} of the series.
+\end{definition}
+
+\begin{remark}
+    Consider these cases for $R$
+    \begin{itemize}
+        \item $R = 0$, then $\sum\limits_{}^{} C_n x^n$ converges absolutely only at $x=0$
+        \item $R = \infty$, then $\sum\limits_{}^{} C_n x^n$ converges absolutely for all $x \in \mathbb{R}$
+        \item $0 < R < \infty$, then $\sum\limits_{}^{} C_n x^n$ converges absolutely in $(-R, R)$,
+        diverges at $|x| > R$
+    \end{itemize} 
+
+    The \textbf{interval of convergence} can only take the form 
+    \begin{itemize}
+        \item $(-R, R)$
+        \item $(-R, R]$
+        \item $[-R, R)$
+        \item $[-R, R]$
+    \end{itemize} 
+\end{remark}
+
+\begin{theorem}
+    [Limsup of coefficients and ROC of power series]
+    \label{thm:power-series-2}
+    Given power series $\sum\limits_{ n = 0}^{\infty} C_n x^n$.
+    Let $\alpha = \limsup_{n \to \infty} |c_n|^{ \frac{1}{n}} \in [0, \infty]$,
+    then the radius of convergence is $ \frac{1}{\alpha}$.
+\end{theorem}
+
+\begin{example}
+    For $\sum\limits_{}^{} x^n, \alpha = \limsup_{n \to \infty} \left| C_n \right|^{ \frac{1}{n}} = 1$.
+    Hence $R = 1$.
+\end{example}
+
+\begin{remark}
+    \remind{add in remark about behavior at end points}
+\end{remark}
+
+\begin{proof}
+    Let $a_n = C_n x^n$ and apply root test to $ \sum\limits_{}^{} |a_n|$.
+    Then 
+    \begin{align*}
+        \limsup_{n \to \infty} \left| a_n \right|^{ \frac{1}{n}} 
+        = 
+        \limsup_{n \to \infty} \left| C_n \right|^{ \frac{1}{n}} |x| 
+        = \alpha |x|
+    \end{align*}
+    Hence 
+    \begin{align*}
+        |x| < \frac{1}{\alpha} \iff \alpha |x| < 1 \implies 
+        \sum\limits_{}^{} a_n \text{ converges absolutely} 
+        \implies ROC \geq \frac{1}{\alpha} \\
+        |x| > \frac{1}{\alpha} \iff \alpha |x| > 1 \implies 
+        \sum\limits_{}^{} |C_n x^n| \text{ diverges } \implies ROC = \frac{1}{\alpha}
+    \end{align*}
+\end{proof}
+
+\begin{theorem}
+    [Limit of ratio of coefficients and ROC of power series]
+    \label{thm:power-series-3}
+    Given power series $\sum\limits_{}^{} C_n x^n$, let
+    \[
+        \alpha = \lim_{n \to \infty} \frac{
+            \left| C_{n + 1} \right| 
+        }{
+            \left| C_n \right| 
+        } \in [0, \infty]
+    \]
+    then the radius of convergence is $ \frac{1}{ \alpha}$.
+\end{theorem}
+
+\begin{proof}
+    Let $a_n = C_n x^n$, apply ratio test to $ \sum\limits_{}^{} |a_n|$.
+    \begin{align*}
+        \limsup_{n \to \infty} \frac{|a_{n + 1}|}{|a_n|} 
+        &= |x| \cdot \limsup_{n \to \infty} \frac{|C_{n +1}}{|C_n|} = \alpha |x|
+    \end{align*}
+    Similarly, 
+    \[
+        \liminf_{n \to \infty} \frac{ \left| a_{n+1} \right| }{|a_n|} = \alpha |x|
+    \]
+    Hence
+    \begin{itemize}
+        \item if $ \alpha |x| < 1 \iff |x| < \frac{1}{\alpha}$ , 
+        then $\sum\limits_{}^{} |a_n|$ converges absolutely $\implies$
+        $ROC \geq \frac{1}{\alpha}$ 
+        \item $\alpha |x| > 1 \iff |x| > \frac{1}{\alpha}$, then $\sum\limits_{}^{} a_n$
+        diverges and hence $ROC = \frac{1}{\alpha}$.
+    \end{itemize} 
+\end{proof}
+
+\subsection{Uniform Convergence}
+
+\begin{definition}[Uniform convergence]
+    \hfill
+    \begin{enumerate}
+        \item We say a sequence of functions $\{ f_n \} $ converges 
+        uniformly on $D$ to a function $f$, denoted $f_n \rightrightarrows f$
+        if $\forall \ep > 0, \exists N > 0$ s.t. $\forall n > N, \forall x \in D$,
+        $|f_n(x) - f(x) | < \ep$.
+        \item We say a series $\sum\limits_{}^{} f_n(x)$ converges uniformly on $D$
+        if its partial sums $ \{ S_n(x) \coloneq \sum\limits_{k = 1}^{n} f_i(x) \} $
+        converges uniformly.
+    \end{enumerate} 
+\end{definition}
+
+\begin{example}
+    \remind{Add in two examples}
+\end{example}
+
+\begin{proposition}
+    \hfill
+    \begin{enumerate}
+        \item Suppose that $f_N \rightrightarrows f $ on $D$, then
+        $\forall D^{\prime} \subset D, f_n \rightrightarrows f$ on $D^{\prime}$.
+        \item Suppose that $f_n \rightrightarrows f $ on $D_1$ and $D_2$ then
+        $f_n \rightrightarrows f$ on $D_1 \cup D_2$.
+    \end{enumerate} 
+\end{proposition}
+
+\begin{proposition}
+    Suppose $f_n \rightrightarrows f$ and $g_n \rightrightarrows g$ on $D$,
+    then
+    \begin{enumerate}
+        \item $\forall \alpha, \beta \in \mathbb{R}$, $\alpha f_n + \beta g_n \rightrightarrows \alpha f + \beta g$ on $D$
+        \item If $\{ f_n \} $ and $ \{ g_n \} $ are further assumed to be uniformly bounded,
+        then $f_n g_n \rightrightarrows  fg$ on $D$
+    \end{enumerate} 
+\end{proposition}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
